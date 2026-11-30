@@ -67,6 +67,18 @@ MIN_LENGTH_SCALE = 5.0
 # The kernel search is started again from this many random points.
 GP_RESTARTS = 3
 
+# Overtaking model (stage 4). A battle is a pair of consecutive cars at most
+# this far apart (seconds) at the end of the previous lap.
+MAX_BATTLE_GAP = 2.0
+# The slope of the gap changes at this gap (seconds), the DRS range.
+GAP_SLOPE_CHANGE = 1.0
+# The pace advantage is limited to plus or minus this value (seconds per lap);
+# larger values come from baselines of cars in untypical races.
+PACE_ADVANTAGE_CLIP = 3.0
+# The two rule eras, and the circuit difficulty tiers from hardest to easiest.
+ERAS = ["2023-2025", "2026"]
+TIERS = ["hard", "medium", "easy"]
+
 
 def load_races():
     """Return the race index saved by stage 1 (one row per race)."""
@@ -118,6 +130,19 @@ def find_red_flags(race_control):
                 periods.append({"session_key": session_key, "red_start": aborted_at, "red_end": message.date})
                 aborted_at = None
     return pd.DataFrame(periods)
+
+
+def add_neighbour_lap_flags(laps):
+    """Add timing_doubt and retires_next_lap; the laps must be sorted by car and lap number."""
+    laps = laps.copy()
+    by_car = laps.groupby(KEY)
+    follows_directly = by_car["lap_number"].shift(1) == laps["lap_number"] - 1
+    is_followed = by_car["lap_number"].shift(-1) == laps["lap_number"] + 1
+    # Two lap ends decide a position change, so a doubtful time on the lap
+    # before makes this lap doubtful as well.
+    laps["timing_doubt"] = laps["time_mismatch"] | (by_car["time_mismatch"].shift(1, fill_value=False) & follows_directly)
+    laps["retires_next_lap"] = by_car["incomplete_lap"].shift(-1, fill_value=False) & is_followed
+    return laps
 
 
 def select_usable_laps(laps):
@@ -281,3 +306,43 @@ def plot_curve(ax, curve, compound_laps, compound, grid):
     ax.fill_between(grid, mean - 1.96 * sd, mean + 1.96 * sd, color=colour, alpha=0.2)
     # The dotted line marks the oldest tyre observed: to its right the curve is an extrapolation.
     ax.axvline(compound_laps["tyre_age"].max(), color=colour, linestyle=":", linewidth=0.9)
+
+
+def overtaking_features(pace_advantage, gap):
+    """Return the pace and gap terms of the overtaking model for a pace advantage and a gap (seconds)."""
+    pace_advantage = np.asarray(pace_advantage, dtype=float)
+    gap = np.asarray(gap, dtype=float)
+    return {
+        "pace_advantage": np.clip(pace_advantage, -PACE_ADVANTAGE_CLIP, PACE_ADVANTAGE_CLIP),
+        # Two straight lines that meet at the slope change: one term grows
+        # up to that gap and then stays constant, the other starts there.
+        "gap_below_1s": np.minimum(gap, GAP_SLOPE_CHANGE),
+        "gap_above_1s": np.maximum(gap - GAP_SLOPE_CHANGE, 0.0),
+    }
+
+
+def logit_probability(log_odds):
+    """Turn log odds into a probability."""
+    return 1.0 / (1.0 + np.exp(-np.asarray(log_odds, dtype=float)))
+
+
+def load_overtaking_coefficients(model="tier"):
+    """Return the coefficients of one overtaking model saved by stage 4, indexed by term."""
+    table = pd.read_csv(RESULTS / "overtaking_logit.csv")
+    return table[table["model"] == model].set_index("term")["coefficient"]
+
+
+def pass_probability(pace_advantage, gap, era, tier, coefficients=None):
+    """Return the chance that the car behind passes on this lap (tier model, cars of different teams)."""
+    if era not in ERAS or tier not in TIERS:
+        raise ValueError(f"era must be one of {ERAS} and tier one of {TIERS}")
+    if coefficients is None:
+        # Reading the file on every call is slow: a caller that asks many
+        # times loads the coefficients once and passes them in.
+        coefficients = load_overtaking_coefficients("tier")
+    log_odds = coefficients[f"tier_{tier}"] + coefficients["era_2026"] * (era == "2026")
+    # The teammate term is left out: rivals are never teammates.
+    for term, value in overtaking_features(pace_advantage, gap).items():
+        log_odds = log_odds + coefficients[term] * value
+    # Beyond the largest battle gap the model has seen no data: no pass.
+    return np.where(np.asarray(gap, dtype=float) > MAX_BATTLE_GAP, 0.0, logit_probability(log_odds))
