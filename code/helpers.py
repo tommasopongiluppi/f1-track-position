@@ -12,6 +12,7 @@ import pandas as pd
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, ConstantKernel, DotProduct, WhiteKernel
+from sklearn.linear_model import LogisticRegression
 
 # Paths are built from this file's own location (code/helpers.py), so they
 # work no matter which folder a script or notebook is started from.
@@ -78,6 +79,10 @@ PACE_ADVANTAGE_CLIP = 3.0
 # The two rule eras, and the circuit difficulty tiers from hardest to easiest.
 ERAS = ["2023-2025", "2026"]
 TIERS = ["hard", "medium", "easy"]
+# The terms of the overtaking model besides the circuit or tier effects.
+LOGIT_TERMS = ["pace_advantage", "gap_below_1s", "gap_above_1s", "era_2026", "teammates"]
+# The search for the coefficients may take at most this many steps.
+LOGIT_MAX_ITERATIONS = 5000
 
 
 def load_races():
@@ -324,6 +329,41 @@ def overtaking_features(pace_advantage, gap):
 def logit_probability(log_odds):
     """Turn log odds into a probability."""
     return 1.0 / (1.0 + np.exp(-np.asarray(log_odds, dtype=float)))
+
+
+def design_matrix(table, group_column):
+    """Return the terms of the overtaking model: the features and one dummy per group (circuit or tier)."""
+    features = pd.DataFrame(overtaking_features(table["pace_advantage"], table["gap_before"]))
+    features["era_2026"] = (table["era"] == "2026").to_numpy(float)
+    features["teammates"] = table["teammates"].to_numpy(float)
+    dummies = pd.get_dummies(table[group_column], prefix=group_column, dtype=float).reset_index(drop=True)
+    return pd.concat([features[LOGIT_TERMS], dummies], axis=1)
+
+
+def fit_logit(x, y):
+    """Fit the logistic regression without a penalty; return the coefficients (indexed by term) and the steps of the search."""
+    terms = [column for column in x.columns if column in LOGIT_TERMS]
+    groups = [column for column in x.columns if column not in LOGIT_TERMS]
+    # A group whose laps are all passes or all non-passes has no finite
+    # effect: it is left out of the fit and gets no coefficient.
+    group_laps = x[groups].sum()
+    group_passes = x[groups].mul(y, axis=0).sum()
+    estimable = [group for group in groups if 0 < group_passes[group] < group_laps[group]]
+    rows = (x[estimable].sum(axis=1) > 0).to_numpy()
+    model = LogisticRegression(penalty=None, fit_intercept=False, max_iter=LOGIT_MAX_ITERATIONS)
+    with warnings.catch_warnings():
+        # scikit-learn passes an option to SciPy's optimiser that newer SciPy
+        # versions no longer know. Only that message is filtered: the search
+        # itself is not affected, and a fit that does not converge still warns.
+        warnings.filterwarnings("ignore", message="Unknown solver options: iprint")
+        model.fit(x.loc[rows, terms + estimable].to_numpy(), y[rows])
+    coefficients = pd.Series(model.coef_[0], index=terms + estimable).reindex(x.columns)
+    return coefficients, int(model.n_iter_[0])
+
+
+def predict(x, coefficients):
+    """Return the pass probability of every row of a design matrix."""
+    return logit_probability(x.to_numpy() @ coefficients.to_numpy())
 
 
 def load_overtaking_coefficients(model="tier"):

@@ -30,7 +30,7 @@ Run every step from the repository root, with the virtual environment active. Op
    2. `code/03b_pit_decisions.ipynb` fits the tyre curves of every dry race and finds, for every strategy stop, the lap on which the stop would have cost the least race time, with the time the actual stop cost and an interval for both. It also saves the tyre curves as data for the later stages and checks the benchmark on stops made with no rival close.
 4. The overtaking notebooks, in this order:
    1. `code/04a_overtaking.ipynb` builds the table of battles (one row per lap for each pair of consecutive cars, with the gap, the pace advantage and whether the car behind passed), fits a logistic regression for the chance of a pass with one effect per circuit, checks it with cross-validation grouped by race, groups the circuits into three overtaking difficulty tiers and fits the model again with the tiers. It also saves the coefficients that `pass_probability` in `helpers.py` uses.
-   2. `code/04b_overtaking_difficulty.ipynb` (TODO)
+   2. `code/04b_overtaking_difficulty.ipynb` compares that logistic regression with gradient boosting (settings chosen by a small search inside the race folds) on log loss, precision-recall AUC and calibration, and summarises how hard overtaking is in each tier: the pace advantage the car behind needs for a 20% chance of a pass in one lap, with a race-level bootstrap interval. An exploratory section compares 2023 to 2025 with 2026 within each tier. The simulator keeps the logistic regression of `04a`.
 5. `code/05_simulator.ipynb` (TODO)
 6. `code/06_tests.ipynb` (TODO)
 7. `code/07_figures.ipynb` (TODO)
@@ -47,8 +47,8 @@ Run every step from the repository root, with the virtual environment active. Op
 | `02c_positions.ipynb` | about 15 seconds | `laps.parquet`, `pit_stops.parquet` and `overtakes.parquet` in `data/processed/`; `results/cleaning_table.csv` |
 | `03a_tyre_model.ipynb` | about 7 minutes | `results/lap_effect.csv` and `results/kernel_comparison.csv`; `lap_effect_by_race.png`, `kernel_comparison.png` and `tyre_curves_examples.png` in `figures/` |
 | `03b_pit_decisions.ipynb` | 8 to 12 minutes | `results/pit_decisions.parquet` (one row per strategy stop), `results/tyre_fits.csv` and `results/free_air_check.csv`; `tyre_curves.parquet` (about 65 MB), `driver_baselines.parquet` and `lap_pace.parquet` in `data/processed/`; `tyre_curves_six_races.png` and `free_air_check.png` in `figures/` |
-| `04a_overtaking.ipynb` | 1 to 2 minutes | `battles.parquet` in `data/processed/`; `results/battles_summary.csv`, `results/overtaking_logit.csv` (coefficients with race-level bootstrap intervals) and `results/circuit_tiers.csv`; `pass_rate_by_pace_and_gap.png` and `overtaking_calibration.png` in `figures/` |
-| `04b_overtaking_difficulty.ipynb` | TODO | TODO |
+| `04a_overtaking.ipynb` | 1 to 2 minutes | `battles.parquet` in `data/processed/`; `results/battles_summary.csv`, `results/overtaking_logit.csv` (coefficients with race-level bootstrap intervals), `results/overtaking_cv.csv` (cross-validation scores) and `results/circuit_tiers.csv`; `pass_rate_by_pace_and_gap.png` and `overtaking_calibration.png` in `figures/` |
+| `04b_overtaking_difficulty.ipynb` | about 5 minutes (most of it the search for the boosting settings; longer on a single CPU) | `results/model_comparison.csv`, `results/tier_difficulty.csv` and `results/tier_difficulty_by_era.csv` (exploratory); `model_comparison.png` and `tier_difficulty.png` in `figures/` |
 | `05_simulator.ipynb` | TODO | TODO |
 | `06_tests.ipynb` | TODO | TODO |
 | `07_figures.ipynb` | TODO | figures in `figures/`, tables in `results/` |
