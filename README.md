@@ -31,7 +31,10 @@ Run every step from the repository root, with the virtual environment active. Op
 4. The overtaking notebooks, in this order:
    1. `code/04a_overtaking.ipynb` builds the table of battles (one row per lap for each pair of consecutive cars, with the gap, the pace advantage and whether the car behind passed), fits a logistic regression for the chance of a pass with one effect per circuit, checks it with cross-validation grouped by race, groups the circuits into three overtaking difficulty tiers and fits the model again with the tiers. It also saves the coefficients that `pass_probability` in `helpers.py` uses.
    2. `code/04b_overtaking_difficulty.ipynb` compares that logistic regression with gradient boosting (settings chosen by a small search inside the race folds) on log loss, precision-recall AUC and calibration, and summarises how hard overtaking is in each tier: the pace advantage the car behind needs for a 20% chance of a pass in one lap, with a race-level bootstrap interval. An exploratory section compares 2023 to 2025 with 2026 within each tier. The simulator keeps the logistic regression of `04a`.
-5. `code/05_simulator.ipynb` (TODO)
+5. The simulator notebooks, in this order:
+   1. `code/05a_simulator.ipynb` builds the duels (one per analysed strategy stop with a close rival: the laps from the start of the stop's search window to the lap before either car's next stop) and checks the two-car simulator against what really happened. One shift on the log-odds of the pass chance, used inside the simulator only, is calibrated so that the simulated number of passes per all-green duel equals the real one. Every all-green duel is then simulated 2,000 times with both cars' real pit laps (with and without the shift, with two versions of the lap-time noise and from two starting points), and the simulated chance that the car ends ahead of its rival is compared with the real result: Brier score against two naive predictions, calibration by bins, simulated against real on-track passes. The validation is in-sample for pace: it checks the duel dynamics given each car's pace, not a forecast. The simulator itself (`build_duel`, `simulate_duel`) is in `helpers.py`.
+   2. `code/05b_dynamic_programming.ipynb` (TODO)
+   3. `code/05c_q_learning.ipynb` (TODO)
 6. `code/06_tests.ipynb` (TODO)
 7. `code/07_figures.ipynb` (TODO)
 
@@ -49,7 +52,9 @@ Run every step from the repository root, with the virtual environment active. Op
 | `03b_pit_decisions.ipynb` | 8 to 12 minutes | `results/pit_decisions.parquet` (one row per strategy stop), `results/tyre_fits.csv` and `results/free_air_check.csv`; `tyre_curves.parquet` (about 65 MB), `driver_baselines.parquet` and `lap_pace.parquet` in `data/processed/`; `tyre_curves_six_races.png` and `free_air_check.png` in `figures/` |
 | `04a_overtaking.ipynb` | 1 to 2 minutes | `battles.parquet` in `data/processed/`; `results/battles_summary.csv`, `results/overtaking_logit.csv` (coefficients with race-level bootstrap intervals), `results/overtaking_cv.csv` (cross-validation scores) and `results/circuit_tiers.csv`; `pass_rate_by_pace_and_gap.png` and `overtaking_calibration.png` in `figures/` |
 | `04b_overtaking_difficulty.ipynb` | about 5 minutes (most of it the search for the boosting settings; longer on a single CPU) | `results/model_comparison.csv`, `results/tier_difficulty.csv` and `results/tier_difficulty_by_era.csv` (exploratory); `model_comparison.png` and `tier_difficulty.png` in `figures/` |
-| `05_simulator.ipynb` | TODO | TODO |
+| `05a_simulator.ipynb` | about 3 minutes | `duels.parquet` in `data/processed/`; `results/simulator_validation.csv` and `results/simulator_calibration.csv`; `simulator_calibration.png` in `figures/` |
+| `05b_dynamic_programming.ipynb` | TODO | TODO |
+| `05c_q_learning.ipynb` | TODO | TODO |
 | `06_tests.ipynb` | TODO | TODO |
 | `07_figures.ipynb` | TODO | figures in `figures/`, tables in `results/` |
 

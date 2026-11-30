@@ -84,6 +84,13 @@ LOGIT_TERMS = ["pace_advantage", "gap_below_1s", "gap_above_1s", "era_2026", "te
 # The search for the coefficients may take at most this many steps.
 LOGIT_MAX_ITERATIONS = 5000
 
+# Duel simulator (stage 5). A car that cannot pass stays this far behind
+# (seconds): the median gap after a battle lap without a pass, when the car
+# behind was faster and started the lap within 1 s.
+FOLLOWING_GAP = 0.66
+# Simulated runs per duel and pit lap.
+SIMULATION_RUNS = 2000
+
 
 def load_races():
     """Return the race index saved by stage 1 (one row per race)."""
@@ -386,3 +393,135 @@ def pass_probability(pace_advantage, gap, era, tier, coefficients=None):
         log_odds = log_odds + coefficients[term] * value
     # Beyond the largest battle gap the model has seen no data: no pass.
     return np.where(np.asarray(gap, dtype=float) > MAX_BATTLE_GAP, 0.0, logit_probability(log_odds))
+
+
+def load_duel_inputs():
+    """Return the saved tables the duel simulator needs, arranged so that one car or one curve is found quickly."""
+    laps = pd.read_parquet(DATA_PROCESSED / "laps.parquet",
+                           columns=LAP_KEY + ["lap_end", "compound", "tyre_age", "tyre_flag", "is_in_lap", "is_out_lap",
+                                              "track_status", "incomplete_lap"])
+    lap_pace = pd.read_parquet(DATA_PROCESSED / "lap_pace.parquet", columns=LAP_KEY + ["predicted_pace", "no_pace_reason"])
+    laps = laps.merge(lap_pace, on=LAP_KEY, how="left", validate="one_to_one")
+    curves = pd.read_parquet(DATA_PROCESSED / "tyre_curves.parquet", columns=["session_key", "compound", "tyre_age", "curve_mean"])
+    baselines = pd.read_parquet(DATA_PROCESSED / "driver_baselines.parquet")
+    races = pd.read_parquet(DATA_PROCESSED / "races.parquet")
+    return {
+        # One table per car, indexed by lap number.
+        "laps": {car: car_laps.drop(columns=KEY).set_index("lap_number") for car, car_laps in laps.groupby(KEY)},
+        # One array per race and compound: position k is the curve at tyre age k.
+        "curves": {key: curve.sort_values("tyre_age")["curve_mean"].to_numpy()
+                   for key, curve in curves.groupby(["session_key", "compound"])},
+        "baselines": baselines.set_index(KEY)[["baseline", "lap_effect"]],
+        "pit_loss": races.set_index("session_key")["pit_loss"],
+        "coefficients": load_overtaking_coefficients("tier"),
+    }
+
+
+def duel_laps(inputs, session_key, driver_number, first_lap, last_lap):
+    """Return one car's rows for the laps first_lap to last_lap; a lap missing from the lap table is an empty row."""
+    return inputs["laps"][(session_key, driver_number)].reindex(np.arange(first_lap, last_lap + 1))
+
+
+def build_duel(row, inputs, first_lap=None):
+    """Return what the simulator needs for one duel (a row of duels.parquet), optionally started from a later lap."""
+    first_lap = row.first_lap if first_lap is None else first_lap
+    # One lap more at the front: the duel starts from the real gap at the end of the lap before.
+    ours = duel_laps(inputs, row.session_key, row.driver_number, first_lap - 1, row.last_lap)
+    rival = duel_laps(inputs, row.session_key, row.rival, first_lap - 1, row.last_lap)
+    rival_laps = rival.iloc[1:]
+    baseline = inputs["baselines"].loc[(row.session_key, row.driver_number)]
+    pit_loss = float(inputs["pit_loss"][row.session_key])
+    rival_out_lap = rival_laps["is_out_lap"].to_numpy(bool)
+    return {
+        "laps": np.arange(first_lap, row.last_lap + 1),
+        # Positive when our car is ahead: the rival crosses the line later.
+        "start_gap": (rival["lap_end"].iloc[0] - ours["lap_end"].iloc[0]).total_seconds(),
+        "era": "2026" if row.year == 2026 else "2023-2025",
+        "tier": row.tier,
+        "pit_loss": pit_loss,
+        "coefficients": inputs["coefficients"],
+        # Our car: its pace is rebuilt for every pit lap that is tested.
+        "baseline": float(baseline["baseline"]),
+        "lap_effect": float(baseline["lap_effect"]),
+        "compounds": (row.compound_before, row.compound_after),
+        "curve_before": inputs["curves"][(row.session_key, row.compound_before)],
+        "curve_after": inputs["curves"][(row.session_key, row.compound_after)],
+        "age_first_lap": int(ours["tyre_age"].iloc[1]),
+        "age_out_lap": int(row.tyre_age_after),
+        # The rival: fixed as raced, so its predicted pace is the one saved by stage 3.
+        # The whole pit loss is put on the out-lap; only the sum over in-lap and out-lap matters.
+        "rival_pace": rival_laps["predicted_pace"].to_numpy(float) + pit_loss * rival_out_lap,
+        "rival_pit_lap": rival_laps["is_in_lap"].to_numpy(bool) | rival_out_lap,
+        "rival_compound": rival_laps["compound"].to_numpy(),
+        "rival_tyre_age": rival_laps["tyre_age"].to_numpy(int),
+    }
+
+
+def duel_car_pace(duel, pit_lap):
+    """Return our car's predicted lap times when it stops on pit_lap, its in-lap and out-lap, and its tyre ages."""
+    laps = duel["laps"]
+    on_old_tyres = laps <= pit_lap
+    tyre_age = np.where(on_old_tyres, duel["age_first_lap"] + laps - laps[0], duel["age_out_lap"] + laps - (pit_lap + 1))
+    # Each curve is read only on the laps its tyres are on the car (age 0 is a placeholder on the other laps).
+    tyre = np.where(on_old_tyres, duel["curve_before"][np.where(on_old_tyres, tyre_age, 0)],
+                    duel["curve_after"][np.where(on_old_tyres, 0, tyre_age)])
+    pace = duel["baseline"] + duel["lap_effect"] * laps + tyre + duel["pit_loss"] * (laps == pit_lap + 1)
+    return pace, (laps == pit_lap) | (laps == pit_lap + 1), tyre_age
+
+
+def shift_pass_chance(chance, shift):
+    """Move a pass chance by a shift on the log-odds scale; a chance of 0 stays 0."""
+    odds = np.asarray(chance, dtype=float) / (1.0 - np.asarray(chance, dtype=float)) * np.exp(shift)
+    return odds / (1.0 + odds)
+
+
+def simulate_duel(duel, pit_lap, noise_sd, rng, pass_shift=0.0, offset_sd=0.0, n_runs=SIMULATION_RUNS, keep_first_run=False):
+    """Simulate a duel n_runs times with our car stopping on pit_lap; return the chance that it ends ahead and the passes per run."""
+    our_pace, our_pit_lap, our_tyre_age = duel_car_pace(duel, pit_lap)
+    rival_pace, rival_pit_lap = duel["rival_pace"], duel["rival_pit_lap"]
+    # A pace offset stays with a car for a whole run; with offset_sd = 0 all laps are independent.
+    our_offset = rng.normal(0.0, offset_sd, n_runs)
+    rival_offset = rng.normal(0.0, offset_sd, n_runs)
+    # One value per run. The gap is positive when our car is ahead.
+    gap = np.full(n_runs, float(duel["start_gap"]))
+    passes = np.zeros(n_runs)
+    first_run = []
+    for i, lap in enumerate(duel["laps"]):
+        our_time = our_pace[i] + our_offset + rng.normal(0.0, noise_sd, n_runs)
+        rival_time = rival_pace[i] + rival_offset + rng.normal(0.0, noise_sd, n_runs)
+        if our_pit_lap[i] or rival_pit_lap[i]:
+            # In-lap or out-lap of either car: no battle on track, the order
+            # follows the lap times. This is how an undercut works.
+            chance = np.zeros(n_runs)
+            passed = np.zeros(n_runs, dtype=bool)
+            gap = gap + rival_time - our_time
+        else:
+            ours_ahead = gap > 0
+            distance = np.abs(gap)
+            # As in the overtaking model: predicted pace of the car ahead minus that of the car behind.
+            pace_advantage = np.where(ours_ahead, our_pace[i] - rival_pace[i], rival_pace[i] - our_pace[i])
+            chance = pass_probability(pace_advantage, distance, duel["era"], duel["tier"], duel["coefficients"])
+            # The shift is calibrated in 05a so that the simulated number of passes matches the real one;
+            # pass_probability itself and the stage 4 results stay as they are.
+            chance = shift_pass_chance(chance, pass_shift)
+            passed = rng.random(n_runs) < chance
+            # Where the car behind would end the lap if the car ahead were not
+            # in its way (negative: it would be in front).
+            free_distance = distance + np.where(ours_ahead, rival_time - our_time, our_time - rival_time)
+            # Without a pass it cannot come closer than the following gap;
+            # after a pass it leads by what its lap time gives, at least by that gap.
+            distance = np.where(passed, np.maximum(-free_distance, FOLLOWING_GAP), np.maximum(free_distance, FOLLOWING_GAP))
+            ours_ahead = ours_ahead != passed
+            gap = np.where(ours_ahead, distance, -distance)
+            passes = passes + passed
+        if keep_first_run:
+            first_run.append({"lap": lap, "our_compound": duel["compounds"][0 if lap <= pit_lap else 1],
+                              "our_tyre_age": our_tyre_age[i], "our_time": our_time[0],
+                              "rival_compound": duel["rival_compound"][i], "rival_tyre_age": duel["rival_tyre_age"][i],
+                              "rival_time": rival_time[0],
+                              "pit_lap": ("ours " if our_pit_lap[i] else "") + ("rival" if rival_pit_lap[i] else ""),
+                              "pass_chance": chance[0], "passed": bool(passed[0]), "gap_at_end": gap[0]})
+    result = {"chance_ahead": float((gap > 0).mean()), "passes": float(passes.mean())}
+    if keep_first_run:
+        result["first_run"] = pd.DataFrame(first_run)
+    return result

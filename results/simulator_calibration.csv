@@ -1,0 +1,81 @@
+pass_chance,start,noise,bin,duels,share_ahead,mean_chance
+calibrated,duel start,independent,"(-0.001, 0.1]",411,0.0340632603406326,0.010364963503649634
+calibrated,duel start,independent,"(0.1, 0.2]",42,0.14285714285714285,0.15370238095238095
+calibrated,duel start,independent,"(0.2, 0.3]",19,0.2631578947368421,0.25047368421052635
+calibrated,duel start,independent,"(0.3, 0.4]",28,0.32142857142857145,0.3594464285714286
+calibrated,duel start,independent,"(0.4, 0.5]",27,0.4074074074074074,0.44775925925925925
+calibrated,duel start,independent,"(0.5, 0.6]",29,0.41379310344827586,0.5562586206896551
+calibrated,duel start,independent,"(0.6, 0.7]",22,0.36363636363636365,0.6521818181818181
+calibrated,duel start,independent,"(0.7, 0.8]",37,0.5135135135135135,0.7458243243243243
+calibrated,duel start,independent,"(0.8, 0.9]",34,0.8235294117647058,0.8526470588235294
+calibrated,duel start,independent,"(0.9, 1.0]",202,0.8811881188118812,0.9796732673267327
+calibrated,duel start,pace offset,"(-0.001, 0.1]",354,0.01977401129943503,0.013923728813559322
+calibrated,duel start,pace offset,"(0.1, 0.2]",56,0.14285714285714285,0.14745535714285715
+calibrated,duel start,pace offset,"(0.2, 0.3]",45,0.15555555555555556,0.24945555555555557
+calibrated,duel start,pace offset,"(0.3, 0.4]",24,0.2916666666666667,0.34841666666666665
+calibrated,duel start,pace offset,"(0.4, 0.5]",43,0.3023255813953488,0.44493023255813957
+calibrated,duel start,pace offset,"(0.5, 0.6]",38,0.4473684210526316,0.5439078947368421
+calibrated,duel start,pace offset,"(0.6, 0.7]",41,0.5121951219512195,0.6487560975609756
+calibrated,duel start,pace offset,"(0.7, 0.8]",48,0.75,0.7501041666666667
+calibrated,duel start,pace offset,"(0.8, 0.9]",66,0.7878787878787878,0.8569772727272726
+calibrated,duel start,pace offset,"(0.9, 1.0]",136,0.8970588235294118,0.9662426470588235
+calibrated,lap before the stop,independent,"(-0.001, 0.1]",400,0.0325,0.01034625
+calibrated,lap before the stop,independent,"(0.1, 0.2]",41,0.14634146341463414,0.13660975609756099
+calibrated,lap before the stop,independent,"(0.2, 0.3]",29,0.1724137931034483,0.25467241379310346
+calibrated,lap before the stop,independent,"(0.3, 0.4]",26,0.2692307692307692,0.3470192307692308
+calibrated,lap before the stop,independent,"(0.4, 0.5]",22,0.5909090909090909,0.45184090909090907
+calibrated,lap before the stop,independent,"(0.5, 0.6]",29,0.4482758620689655,0.5547068965517241
+calibrated,lap before the stop,independent,"(0.6, 0.7]",34,0.20588235294117646,0.6542205882352942
+calibrated,lap before the stop,independent,"(0.7, 0.8]",23,0.5217391304347826,0.750108695652174
+calibrated,lap before the stop,independent,"(0.8, 0.9]",53,0.7547169811320755,0.8540754716981132
+calibrated,lap before the stop,independent,"(0.9, 1.0]",194,0.8969072164948454,0.9813247422680413
+calibrated,lap before the stop,pace offset,"(-0.001, 0.1]",357,0.0196078431372549,0.011140056022408962
+calibrated,lap before the stop,pace offset,"(0.1, 0.2]",65,0.13846153846153847,0.14696153846153848
+calibrated,lap before the stop,pace offset,"(0.2, 0.3]",34,0.08823529411764706,0.24314705882352938
+calibrated,lap before the stop,pace offset,"(0.3, 0.4]",28,0.35714285714285715,0.3445714285714286
+calibrated,lap before the stop,pace offset,"(0.4, 0.5]",31,0.45161290322580644,0.4575967741935484
+calibrated,lap before the stop,pace offset,"(0.5, 0.6]",31,0.45161290322580644,0.5476451612903226
+calibrated,lap before the stop,pace offset,"(0.6, 0.7]",47,0.2765957446808511,0.6551702127659574
+calibrated,lap before the stop,pace offset,"(0.7, 0.8]",42,0.7380952380952381,0.7592380952380953
+calibrated,lap before the stop,pace offset,"(0.8, 0.9]",62,0.7741935483870968,0.8466774193548388
+calibrated,lap before the stop,pace offset,"(0.9, 1.0]",154,0.9155844155844156,0.9673344155844157
+uncalibrated,duel start,independent,"(-0.001, 0.1]",436,0.034403669724770644,0.009799311926605504
+uncalibrated,duel start,independent,"(0.1, 0.2]",32,0.34375,0.15342187499999999
+uncalibrated,duel start,independent,"(0.2, 0.3]",32,0.1875,0.23615625
+uncalibrated,duel start,independent,"(0.3, 0.4]",19,0.5263157894736842,0.35207894736842105
+uncalibrated,duel start,independent,"(0.4, 0.5]",25,0.32,0.45228
+uncalibrated,duel start,independent,"(0.5, 0.6]",24,0.4166666666666667,0.5518958333333334
+uncalibrated,duel start,independent,"(0.6, 0.7]",32,0.53125,0.649671875
+uncalibrated,duel start,independent,"(0.7, 0.8]",21,0.7619047619047619,0.7497142857142857
+uncalibrated,duel start,independent,"(0.8, 0.9]",48,0.75,0.8553125
+uncalibrated,duel start,independent,"(0.9, 1.0]",182,0.8846153846153846,0.9813461538461538
+uncalibrated,duel start,pace offset,"(-0.001, 0.1]",364,0.024725274725274724,0.01558791208791209
+uncalibrated,duel start,pace offset,"(0.1, 0.2]",59,0.1016949152542373,0.1435084745762712
+uncalibrated,duel start,pace offset,"(0.2, 0.3]",42,0.2857142857142857,0.24534523809523806
+uncalibrated,duel start,pace offset,"(0.3, 0.4]",39,0.1794871794871795,0.34775641025641024
+uncalibrated,duel start,pace offset,"(0.4, 0.5]",37,0.4864864864864865,0.456
+uncalibrated,duel start,pace offset,"(0.5, 0.6]",42,0.3333333333333333,0.5547023809523809
+uncalibrated,duel start,pace offset,"(0.6, 0.7]",43,0.7441860465116279,0.650639534883721
+uncalibrated,duel start,pace offset,"(0.7, 0.8]",46,0.7608695652173914,0.7527065217391303
+uncalibrated,duel start,pace offset,"(0.8, 0.9]",62,0.8709677419354839,0.8494274193548387
+uncalibrated,duel start,pace offset,"(0.9, 1.0]",117,0.8803418803418803,0.9663803418803419
+uncalibrated,lap before the stop,independent,"(-0.001, 0.1]",419,0.028639618138424822,0.008686157517899761
+uncalibrated,lap before the stop,independent,"(0.1, 0.2]",48,0.1875,0.14901041666666667
+uncalibrated,lap before the stop,independent,"(0.2, 0.3]",25,0.44,0.25026
+uncalibrated,lap before the stop,independent,"(0.3, 0.4]",24,0.4166666666666667,0.34418750000000004
+uncalibrated,lap before the stop,independent,"(0.4, 0.5]",30,0.3333333333333333,0.44898333333333335
+uncalibrated,lap before the stop,independent,"(0.5, 0.6]",24,0.4166666666666667,0.5443958333333333
+uncalibrated,lap before the stop,independent,"(0.6, 0.7]",21,0.42857142857142855,0.645
+uncalibrated,lap before the stop,independent,"(0.7, 0.8]",33,0.7272727272727273,0.7528787878787878
+uncalibrated,lap before the stop,independent,"(0.8, 0.9]",45,0.6888888888888889,0.8504333333333334
+uncalibrated,lap before the stop,independent,"(0.9, 1.0]",182,0.9010989010989011,0.9814862637362638
+uncalibrated,lap before the stop,pace offset,"(-0.001, 0.1]",374,0.0213903743315508,0.013410427807486632
+uncalibrated,lap before the stop,pace offset,"(0.1, 0.2]",55,0.14545454545454545,0.14797272727272728
+uncalibrated,lap before the stop,pace offset,"(0.2, 0.3]",39,0.15384615384615385,0.24817948717948718
+uncalibrated,lap before the stop,pace offset,"(0.3, 0.4]",34,0.38235294117647056,0.3458382352941176
+uncalibrated,lap before the stop,pace offset,"(0.4, 0.5]",38,0.4473684210526316,0.45521052631578945
+uncalibrated,lap before the stop,pace offset,"(0.5, 0.6]",35,0.3142857142857143,0.5439285714285714
+uncalibrated,lap before the stop,pace offset,"(0.6, 0.7]",36,0.6666666666666666,0.6521388888888889
+uncalibrated,lap before the stop,pace offset,"(0.7, 0.8]",50,0.72,0.74595
+uncalibrated,lap before the stop,pace offset,"(0.8, 0.9]",63,0.8095238095238095,0.8547222222222222
+uncalibrated,lap before the stop,pace offset,"(0.9, 1.0]",127,0.9133858267716536,0.9678897637795275
