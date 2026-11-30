@@ -1,0 +1,218 @@
+year,session_key,circuit,compound,laps,drivers,oldest_tyre,reason_skipped,fitted,length_scale,parameters_at_bound,seed
+2023,7779,Jeddah,HARD,295,18,48,,True,4.999999999999999,rbf_length_scale (lower),42
+2023,7779,Jeddah,MEDIUM,134,17,31,,True,5.355563082281111,,43
+2023,7779,Jeddah,SOFT,14,2,13,fewer than 30 laps,False,,,
+2023,7787,Melbourne,HARD,296,16,51,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",44
+2023,7787,Melbourne,MEDIUM,40,4,35,,True,21.20107510615582,dot_amplitude (lower),45
+2023,7787,Melbourne,SOFT,4,1,4,fewer than 30 laps,False,,,
+2023,7953,Sakhir,HARD,358,19,28,,True,5.652138351340212,,46
+2023,7953,Sakhir,MEDIUM,7,1,8,fewer than 30 laps,False,,,
+2023,7953,Sakhir,SOFT,195,19,23,,True,9.563908751341327,,47
+2023,9070,Baku,HARD,299,17,48,,True,18.216977756007473,,48
+2023,9070,Baku,MEDIUM,49,11,15,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower)",49
+2023,9070,Baku,SOFT,1,1,1,fewer than 30 laps,False,,,
+2023,9078,Miami,HARD,461,19,52,,True,18.46764487151126,,50
+2023,9078,Miami,MEDIUM,127,16,25,,True,8.470264516499535,dot_sigma_0 (lower),51
+2023,9102,Catalunya,HARD,316,18,41,,True,4.999999999999999,rbf_length_scale (lower),52
+2023,9102,Catalunya,MEDIUM,233,15,27,,True,8.306805266945554,dot_amplitude (lower),53
+2023,9102,Catalunya,SOFT,174,14,26,,True,12.520744422286029,dot_amplitude (lower),54
+2023,9110,Montreal,HARD,395,18,67,,True,9.119903052906883,,55
+2023,9110,Montreal,MEDIUM,149,12,37,,True,4.999999999999999,rbf_length_scale (lower),56
+2023,9110,Montreal,SOFT,1,1,1,fewer than 30 laps,False,,,
+2023,9118,Spielberg,HARD,383,19,36,,True,4.999999999999999,rbf_length_scale (lower),57
+2023,9118,Spielberg,MEDIUM,286,14,32,,True,71.14582068178724,,58
+2023,9126,Silverstone,HARD,64,7,30,,True,6.558890083758981,,59
+2023,9126,Silverstone,MEDIUM,226,17,31,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower)",60
+2023,9126,Silverstone,SOFT,72,10,29,,True,4.999999999999999,rbf_length_scale (lower),61
+2023,9133,Hungaroring,HARD,510,18,38,,True,18.733514038670698,,62
+2023,9133,Hungaroring,MEDIUM,244,13,42,,True,4.999999999999999,rbf_length_scale (lower),63
+2023,9133,Hungaroring,SOFT,6,1,13,fewer than 30 laps,False,,,
+2023,9141,Spa-Francorchamps,MEDIUM,213,18,20,,True,4.999999999999999,rbf_length_scale (lower),64
+2023,9141,Spa-Francorchamps,SOFT,205,16,26,,True,4.999999999999999,rbf_length_scale (lower),65
+2023,9157,Monza,HARD,250,17,38,,True,12.56229216544377,,66
+2023,9157,Monza,MEDIUM,181,17,27,,True,12.338812059833149,,67
+2023,9165,Singapore,HARD,233,16,41,,True,5.683659911194223,,68
+2023,9165,Singapore,MEDIUM,120,13,41,,True,9.204125786166511,,69
+2023,9165,Singapore,SOFT,33,3,21,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",70
+2023,9173,Suzuka,HARD,325,15,28,,True,179.8662187547209,,71
+2023,9173,Suzuka,MEDIUM,141,15,22,,True,10.125900823956904,dot_amplitude (lower),72
+2023,9173,Suzuka,SOFT,28,4,17,fewer than 30 laps,False,,,
+2023,9181,Mexico City,HARD,235,18,48,,True,24.93681262461576,,73
+2023,9181,Mexico City,MEDIUM,295,17,41,,True,4.999999999999999,rbf_length_scale (lower),74
+2023,9181,Mexico City,SOFT,1,1,8,fewer than 30 laps,False,,,
+2023,9189,Las Vegas,HARD,215,19,33,,True,7.706019034619482,,75
+2023,9189,Las Vegas,MEDIUM,74,13,25,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower)",76
+2023,9189,Las Vegas,SOFT,1,1,8,fewer than 30 laps,False,,,
+2023,9197,Yas Marina Circuit,HARD,490,20,42,,True,81.78777611790207,,77
+2023,9197,Yas Marina Circuit,MEDIUM,83,14,27,,True,13.536319965608168,,78
+2023,9205,Interlagos,MEDIUM,223,15,30,,True,4.999999999999999,rbf_length_scale (lower),79
+2023,9205,Interlagos,SOFT,375,16,29,,True,14.636671565971529,dot_sigma_0 (lower),80
+2023,9213,Austin,HARD,287,18,32,,True,47.53078825709998,,81
+2023,9213,Austin,MEDIUM,321,19,32,,True,25.472377013041402,,82
+2023,9213,Austin,SOFT,6,2,6,fewer than 30 laps,False,,,
+2023,9221,Lusail,HARD,226,17,18,,True,5.848232489645593,"dot_amplitude (lower), dot_sigma_0 (lower)",83
+2023,9221,Lusail,MEDIUM,261,18,18,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",84
+2023,9221,Lusail,SOFT,7,2,9,fewer than 30 laps,False,,,
+2024,9472,Sakhir,HARD,511,20,29,,True,26.920656265751767,,85
+2024,9472,Sakhir,SOFT,121,15,19,,True,28.950824665126365,,86
+2024,9480,Jeddah,HARD,258,15,43,,True,7.491209048527729,,87
+2024,9480,Jeddah,MEDIUM,105,9,39,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower)",88
+2024,9480,Jeddah,SOFT,30,3,18,,True,10.1460672233552,dot_sigma_0 (lower),89
+2024,9488,Melbourne,HARD,479,18,35,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",90
+2024,9488,Melbourne,MEDIUM,60,9,23,,True,7.568984656810697,,91
+2024,9496,Suzuka,HARD,260,17,29,,True,11.704119561439697,,92
+2024,9496,Suzuka,MEDIUM,159,12,23,,True,6.966074311663478,,93
+2024,9496,Suzuka,SOFT,33,3,17,,True,12.18650093662198,dot_sigma_0 (lower),94
+2024,9507,Miami,HARD,225,18,44,,True,181.63084259222663,,95
+2024,9507,Miami,MEDIUM,150,14,35,,True,7.288448710136289,,96
+2024,9507,Miami,SOFT,7,2,27,fewer than 30 laps,False,,,
+2024,9515,Imola,HARD,436,19,51,,True,16.74083833806575,,97
+2024,9515,Imola,MEDIUM,231,16,36,,True,6.9256210178092985,,98
+2024,9515,Imola,SOFT,1,1,2,fewer than 30 laps,False,,,
+2024,9523,Monte Carlo,HARD,246,13,76,,True,36.25425420733422,"dot_amplitude (lower), dot_sigma_0 (lower)",99
+2024,9523,Monte Carlo,MEDIUM,254,7,76,,True,4.999999999999999,rbf_length_scale (lower),100
+2024,9523,Monte Carlo,SOFT,9,2,25,fewer than 30 laps,False,,,
+2024,9539,Catalunya,HARD,232,13,36,,True,33.487514793156,,101
+2024,9539,Catalunya,MEDIUM,272,19,30,,True,9.758886590607899,,102
+2024,9539,Catalunya,SOFT,222,17,25,,True,16.333856190862967,,103
+2024,9550,Spielberg,HARD,421,20,32,,True,4.999999999999999,rbf_length_scale (lower),104
+2024,9550,Spielberg,MEDIUM,270,16,25,,True,12.188222321758158,dot_amplitude (lower),105
+2024,9550,Spielberg,SOFT,5,2,9,fewer than 30 laps,False,,,
+2024,9566,Hungaroring,HARD,496,20,40,,True,11.19693930654157,,106
+2024,9566,Hungaroring,MEDIUM,228,12,30,,True,14.81707078623624,dot_amplitude (lower),107
+2024,9566,Hungaroring,SOFT,16,4,15,fewer than 30 laps,False,,,
+2024,9574,Spa-Francorchamps,HARD,272,20,33,,True,6.44422512736454,,108
+2024,9574,Spa-Francorchamps,MEDIUM,108,16,23,,True,15.861778013499887,,109
+2024,9574,Spa-Francorchamps,SOFT,1,1,1,fewer than 30 laps,False,,,
+2024,9582,Zandvoort,HARD,500,19,56,,True,16.07376461874139,,110
+2024,9582,Zandvoort,MEDIUM,217,15,31,,True,152.47954930377537,,111
+2024,9582,Zandvoort,SOFT,50,4,23,,True,6.70619774772404,dot_sigma_0 (lower),112
+2024,9590,Monza,HARD,412,20,42,,True,13.5869443616658,,113
+2024,9590,Monza,MEDIUM,112,14,20,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower)",114
+2024,9590,Monza,SOFT,1,1,1,fewer than 30 laps,False,,,
+2024,9598,Baku,HARD,394,20,49,,True,5.84389997816299,dot_sigma_0 (lower),115
+2024,9598,Baku,MEDIUM,94,13,15,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",116
+2024,9606,Singapore,HARD,347,17,48,,True,32.478105375481114,,117
+2024,9606,Singapore,MEDIUM,267,15,36,,True,15.809100011393216,,118
+2024,9606,Singapore,SOFT,61,5,30,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",119
+2024,9617,Austin,HARD,382,19,39,,True,81.79278536449817,,120
+2024,9617,Austin,MEDIUM,226,17,29,,True,199.99999999999991,"rbf_amplitude (lower), rbf_length_scale (upper)",121
+2024,9617,Austin,SOFT,3,1,6,fewer than 30 laps,False,,,
+2024,9625,Mexico City,HARD,425,17,48,,True,8.91526436816938,,122
+2024,9625,Mexico City,MEDIUM,224,17,37,,True,24.498136027357862,dot_amplitude (lower),123
+2024,9625,Mexico City,SOFT,2,2,4,fewer than 30 laps,False,,,
+2024,9644,Las Vegas,HARD,362,19,30,,True,4.999999999999999,rbf_length_scale (lower),124
+2024,9644,Las Vegas,MEDIUM,54,12,16,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",125
+2024,9644,Las Vegas,SOFT,3,2,5,fewer than 30 laps,False,,,
+2024,9655,Lusail,HARD,97,11,29,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",126
+2024,9655,Lusail,MEDIUM,237,17,34,,True,5.780881565155934,dot_amplitude (lower),127
+2024,9655,Lusail,SOFT,23,3,18,fewer than 30 laps,False,,,
+2024,9662,Yas Marina Circuit,HARD,474,18,44,,True,9.375278579641606,,128
+2024,9662,Yas Marina Circuit,MEDIUM,128,15,27,,True,53.218198074999684,,129
+2024,9662,Yas Marina Circuit,SOFT,21,1,22,fewer than 30 laps,False,,,
+2024,9673,Shanghai,HARD,259,17,38,,True,36.767082906542626,,130
+2024,9673,Shanghai,MEDIUM,133,17,28,,True,9.461274168930103,,131
+2024,9673,Shanghai,SOFT,22,3,18,fewer than 30 laps,False,,,
+2025,9839,Yas Marina Circuit,HARD,338,19,43,,True,4.999999999999999,rbf_length_scale (lower),132
+2025,9839,Yas Marina Circuit,MEDIUM,157,17,26,,True,23.216628009720562,,133
+2025,9850,Lusail,HARD,134,12,24,,True,4.999999999999999,rbf_length_scale (lower),134
+2025,9850,Lusail,MEDIUM,216,15,24,,True,14.698665532904313,,135
+2025,9850,Lusail,SOFT,28,2,24,fewer than 30 laps,False,,,
+2025,9858,Las Vegas,HARD,292,17,47,,True,5.794940849795417,dot_sigma_0 (lower),136
+2025,9858,Las Vegas,MEDIUM,148,11,25,,True,19.834507431819137,,137
+2025,9869,Interlagos,HARD,14,2,26,fewer than 30 laps,False,,,
+2025,9869,Interlagos,MEDIUM,475,18,51,,True,17.44923542885691,,138
+2025,9869,Interlagos,SOFT,87,10,26,,True,6.881518630253896,,139
+2025,9877,Mexico City,HARD,71,3,46,,True,28.248250496210897,,140
+2025,9877,Mexico City,MEDIUM,245,14,43,,True,4.999999999999999,rbf_length_scale (lower),141
+2025,9877,Mexico City,SOFT,397,19,36,,True,18.165722474438326,,142
+2025,9888,Austin,HARD,17,3,26,fewer than 30 laps,False,,,
+2025,9888,Austin,MEDIUM,283,18,33,,True,25.281489714409307,,143
+2025,9888,Austin,SOFT,285,18,29,,True,9.664676817888006,,144
+2025,9896,Singapore,HARD,253,13,46,,True,4.999999999999999,rbf_length_scale (lower),145
+2025,9896,Singapore,MEDIUM,234,17,48,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",146
+2025,9896,Singapore,SOFT,87,10,36,,True,4.999999999999999,rbf_length_scale (lower),147
+2025,9904,Baku,HARD,322,16,49,,True,4.999999999999999,rbf_length_scale (lower),148
+2025,9904,Baku,MEDIUM,154,15,38,,True,7.3925538902973145,dot_amplitude (lower),149
+2025,9912,Monza,HARD,237,16,49,,True,13.02736165089897,,150
+2025,9912,Monza,MEDIUM,231,12,44,,True,25.11682368621002,,151
+2025,9912,Monza,SOFT,11,4,10,fewer than 30 laps,False,,,
+2025,9920,Zandvoort,HARD,176,16,50,,True,4.999999999999999,rbf_length_scale (lower),152
+2025,9920,Zandvoort,MEDIUM,125,12,28,,True,8.289343209699297,,153
+2025,9920,Zandvoort,SOFT,65,8,26,,True,47.183064649924724,,154
+2025,9928,Hungaroring,HARD,399,19,54,,True,131.09225269506587,,155
+2025,9928,Hungaroring,MEDIUM,219,17,38,,True,199.99999999999991,rbf_length_scale (upper),156
+2025,9928,Hungaroring,SOFT,10,1,15,fewer than 30 laps,False,,,
+2025,9955,Spielberg,HARD,279,15,40,,True,5.062199740176498,,157
+2025,9955,Spielberg,MEDIUM,298,17,32,,True,6.733375220217433,,158
+2025,9955,Spielberg,SOFT,8,1,13,fewer than 30 laps,False,,,
+2025,9963,Montreal,HARD,460,19,55,,True,19.853128858964762,,159
+2025,9963,Montreal,MEDIUM,110,17,21,,True,8.24474079087715,,160
+2025,9971,Catalunya,MEDIUM,307,17,34,,True,18.59553714898742,,161
+2025,9971,Catalunya,SOFT,252,18,24,,True,4.999999999999999,rbf_length_scale (lower),162
+2025,9979,Monte Carlo,HARD,356,18,70,,True,5.9289482528270945,dot_sigma_0 (lower),163
+2025,9979,Monte Carlo,MEDIUM,188,16,58,,True,4.999999999999999,"rbf_length_scale (lower), dot_sigma_0 (lower)",164
+2025,9979,Monte Carlo,SOFT,10,3,10,fewer than 30 laps,False,,,
+2025,9987,Imola,HARD,292,19,33,,True,4.999999999999999,rbf_length_scale (lower),165
+2025,9987,Imola,MEDIUM,129,13,33,,True,6.197093708738089,,166
+2025,9998,Shanghai,HARD,520,19,45,,True,4.999999999999999,rbf_length_scale (lower),167
+2025,9998,Shanghai,MEDIUM,94,12,29,,True,4.999999999999999,rbf_length_scale (lower),168
+2025,10006,Suzuka,HARD,313,16,37,,True,5.310615781934041,,169
+2025,10006,Suzuka,MEDIUM,185,16,31,,True,4.999999999999999,rbf_length_scale (lower),170
+2025,10006,Suzuka,SOFT,19,3,19,fewer than 30 laps,False,,,
+2025,10014,Sakhir,HARD,136,14,29,,True,141.82225029008154,,171
+2025,10014,Sakhir,MEDIUM,191,15,30,,True,4.999999999999999,rbf_length_scale (lower),172
+2025,10014,Sakhir,SOFT,56,9,27,,True,4.999999999999999,rbf_length_scale (lower),173
+2025,10022,Jeddah,HARD,353,18,48,,True,13.498334349575389,,174
+2025,10022,Jeddah,MEDIUM,114,15,27,,True,6.440839752117135,"dot_amplitude (lower), dot_sigma_0 (lower)",175
+2025,10033,Miami,HARD,213,19,33,,True,4.999999999999999,rbf_length_scale (lower),176
+2025,10033,Miami,MEDIUM,111,10,27,,True,21.077940985076953,,177
+2026,11234,Melbourne,HARD,327,18,45,,True,4.999999999999999,rbf_length_scale (lower),178
+2026,11234,Melbourne,MEDIUM,105,15,26,,True,6.878710488490343,,179
+2026,11234,Melbourne,SOFT,70,7,21,,True,5.241642055632584,dot_sigma_0 (lower),180
+2026,11245,Shanghai,HARD,349,18,46,,True,4.999999999999999,rbf_length_scale (lower),181
+2026,11245,Shanghai,MEDIUM,77,10,19,,True,10.41681352108581,dot_sigma_0 (lower),182
+2026,11245,Shanghai,SOFT,7,1,8,fewer than 30 laps,False,,,
+2026,11253,Suzuka,HARD,206,18,36,,True,23.493139301816267,,183
+2026,11253,Suzuka,MEDIUM,202,20,32,,True,4.999999999999999,rbf_length_scale (lower),184
+2026,11280,Miami,HARD,311,15,48,,True,11.792408646263889,,185
+2026,11280,Miami,MEDIUM,177,19,39,,True,38.8417357283071,,186
+2026,11280,Miami,SOFT,39,3,17,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",187
+2026,11299,Monte Carlo,HARD,156,12,47,,True,9.734484507610606,dot_sigma_0 (lower),188
+2026,11299,Monte Carlo,MEDIUM,378,18,56,,True,18.476476043399767,,189
+2026,11299,Monte Carlo,SOFT,171,14,53,,True,8.739953142809021,dot_sigma_0 (lower),190
+2026,11307,Catalunya,HARD,405,19,30,,True,4.999999999999999,rbf_length_scale (lower),191
+2026,11307,Catalunya,MEDIUM,130,15,25,,True,4.999999999999999,rbf_length_scale (lower),192
+2026,11307,Catalunya,SOFT,40,9,30,,True,15.238250369304186,,193
+2026,11315,Spielberg,HARD,346,16,35,,True,9.97693714076904,,194
+2026,11315,Spielberg,MEDIUM,248,21,25,,True,12.561279729508978,,195
+2026,11315,Spielberg,SOFT,62,5,22,,True,5.877079084326015,dot_sigma_0 (lower),196
+2026,11326,Silverstone,HARD,247,22,32,,True,7.5812295996610795,,197
+2026,11326,Silverstone,MEDIUM,250,22,33,,True,4.999999999999999,rbf_length_scale (lower),198
+2026,11326,Silverstone,SOFT,14,2,12,fewer than 30 laps,False,,,
+2026,11334,Spa-Francorchamps,HARD,299,18,29,,True,10.359325756454437,,199
+2026,11334,Spa-Francorchamps,MEDIUM,57,12,18,,True,7.72518943902265,"dot_amplitude (lower), dot_sigma_0 (lower)",200
+2026,11334,Spa-Francorchamps,SOFT,24,4,10,fewer than 30 laps,False,,,
+2026,11342,Hungaroring,HARD,399,17,48,,True,16.203919624451043,,201
+2026,11342,Hungaroring,MEDIUM,208,19,42,,True,4.999999999999999,rbf_length_scale (lower),202
+2026,11342,Hungaroring,SOFT,145,10,32,,True,6.4803278603081935,,203
+2026,11353,Zandvoort,HARD,358,19,36,,True,10.499868779738735,,204
+2026,11353,Zandvoort,MEDIUM,97,9,29,,True,199.99999999999991,"rbf_amplitude (lower), rbf_length_scale (upper)",205
+2026,11353,Zandvoort,SOFT,156,15,30,,True,15.334892386652244,,206
+2026,11361,Monza,HARD,232,13,49,,True,4.999999999999999,rbf_length_scale (lower),207
+2026,11361,Monza,MEDIUM,214,12,49,,True,42.87432083882793,,208
+2026,11361,Monza,SOFT,27,3,23,fewer than 30 laps,False,,,
+2026,11369,Madring,HARD,502,21,52,,True,4.999999999999999,rbf_length_scale (lower),209
+2026,11369,Madring,MEDIUM,100,11,19,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",210
+2026,11369,Madring,SOFT,49,6,20,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",211
+2026,11377,Baku,MEDIUM,212,16,31,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",212
+2026,11377,Baku,SOFT,156,15,29,,True,4.999999999999999,"rbf_amplitude (lower), rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",213
+2026,11388,Singapore,MEDIUM,305,20,59,,True,6.9671282749442405,,214
+2026,11388,Singapore,SOFT,339,18,60,,True,40.22853071835358,,215
+2026,11396,Austin,HARD,315,18,40,,True,14.298945349533913,,216
+2026,11396,Austin,MEDIUM,96,9,24,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",217
+2026,11396,Austin,SOFT,243,18,38,,True,4.999999999999999,rbf_length_scale (lower),218
+2026,11404,Mexico City,MEDIUM,171,16,36,,True,34.92116331847076,,219
+2026,11404,Mexico City,SOFT,340,20,41,,True,12.488515373857988,,220
+2026,11420,Las Vegas,MEDIUM,99,10,30,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",221
+2026,11420,Las Vegas,SOFT,134,16,35,,True,4.999999999999999,"rbf_length_scale (lower), dot_amplitude (lower), dot_sigma_0 (lower)",222

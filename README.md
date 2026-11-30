@@ -25,7 +25,9 @@ Run every step from the repository root, with the virtual environment active. Op
    1. `code/02a_clean_laps.ipynb` builds one lap table and one pit-stop table from the raw files.
    2. `code/02b_race_situation.ipynb` adds the race situation of every lap (track status, weather, wet races), the pit loss of every race and the flags for clean laps and strategy stops.
    3. `code/02c_positions.ipynb` adds the race position and the gaps at the end of every lap, marks laps in traffic, builds the table of on-track overtakes, marks for every pit stop whether a rival was close, and checks the positions against OpenF1's own position data. It writes the final tables of this stage and the cleaning table.
-3. `code/03_tyre_model.ipynb` sets up the tyre model: for every dry race the driver baselines and the lap-number effect (fuel burn and track evolution together), and for three example races the comparison of three Gaussian process kernels and the fitted tyre curves. Fitting the tyre curves of all races is still TODO.
+3. The tyre model notebooks, in this order:
+   1. `code/03a_tyre_model.ipynb` sets up the tyre model: for every dry race the driver baselines and the lap-number effect (fuel burn and track evolution together), and for three example races the comparison of three Gaussian process kernels and the fitted tyre curves.
+   2. `code/03b_pit_decisions.ipynb` fits the tyre curves of every dry race and finds, for every strategy stop, the lap on which the stop would have cost the least race time, with the time the actual stop cost and an interval for both. It also saves the tyre curves as data for the later stages and checks the benchmark on stops made with no rival close.
 4. `code/04_overtaking.ipynb` (TODO)
 5. `code/05_simulator.ipynb` (TODO)
 6. `code/06_tests.ipynb` (TODO)
@@ -41,7 +43,8 @@ Run every step from the repository root, with the virtual environment active. Op
 | `02a_clean_laps.ipynb` | about 20 seconds | `laps_02a.parquet`, `stops_02a.parquet` and `cleaning_02a.csv` in `data/processed/`; `results/stint_change_exceptions.csv` |
 | `02b_race_situation.ipynb` | about 5 seconds | `laps_02b.parquet`, `stops_02b.parquet`, `races.parquet` and `cleaning_02b.csv` in `data/processed/` |
 | `02c_positions.ipynb` | about 15 seconds | `laps.parquet`, `pit_stops.parquet` and `overtakes.parquet` in `data/processed/`; `results/cleaning_table.csv` |
-| `03_tyre_model.ipynb` | about 6 minutes | `results/lap_effect.csv` and `results/kernel_comparison.csv`; `lap_effect_by_race.png`, `kernel_comparison.png` and `tyre_curves_examples.png` in `figures/` (more TODO) |
+| `03a_tyre_model.ipynb` | about 7 minutes | `results/lap_effect.csv` and `results/kernel_comparison.csv`; `lap_effect_by_race.png`, `kernel_comparison.png` and `tyre_curves_examples.png` in `figures/` |
+| `03b_pit_decisions.ipynb` | 8 to 12 minutes | `results/pit_decisions.parquet` (one row per strategy stop), `results/tyre_fits.csv` and `results/free_air_check.csv`; `tyre_curves.parquet` (about 65 MB), `driver_baselines.parquet` and `lap_pace.parquet` in `data/processed/`; `tyre_curves_six_races.png` and `free_air_check.png` in `figures/` |
 | `04_overtaking.ipynb` | TODO | TODO |
 | `05_simulator.ipynb` | TODO | TODO |
 | `06_tests.ipynb` | TODO | TODO |

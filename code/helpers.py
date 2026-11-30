@@ -48,6 +48,11 @@ ENDPOINTS = [
 # The columns that identify one car in one race, and one lap of that car.
 KEY = ["session_key", "driver_number"]
 LAP_KEY = KEY + ["lap_number"]
+# The columns that identify one race in tables and printed summaries.
+RACE = ["year", "session_key", "circuit"]
+# Dry-weather compounds from softest to hardest, and their colours in every figure.
+COMPOUNDS = ["SOFT", "MEDIUM", "HARD"]
+COMPOUND_COLOURS = {"SOFT": "tab:red", "MEDIUM": "goldenrod", "HARD": "dimgray"}
 
 # Tyre model (stage 3). A compound is fitted in a race only with at least
 # this many usable laps from at least this many drivers.
@@ -113,6 +118,24 @@ def find_red_flags(race_control):
                 periods.append({"session_key": session_key, "red_start": aborted_at, "red_end": message.date})
                 aborted_at = None
     return pd.DataFrame(periods)
+
+
+def select_usable_laps(laps):
+    """Return the laps the pace model may use: clean, not in traffic, from a dry race."""
+    return laps[laps["clean_lap"] & ~laps["in_traffic"] & ~laps["wet_race"]].copy()
+
+
+def compound_table(usable):
+    """Count the usable laps per race and compound and mark which compounds are fitted."""
+    cells = (usable.groupby(RACE + ["compound"])
+             .agg(laps=("lap_duration", "size"), drivers=("driver_number", "nunique"), oldest_tyre=("tyre_age", "max"))
+             .reset_index())
+    cells["reason_skipped"] = ""
+    cells.loc[cells["drivers"] < MIN_COMPOUND_DRIVERS, "reason_skipped"] = f"fewer than {MIN_COMPOUND_DRIVERS} drivers"
+    # The lap rule is written last, so a compound that fails both rules is counted under the lap rule.
+    cells.loc[cells["laps"] < MIN_COMPOUND_LAPS, "reason_skipped"] = f"fewer than {MIN_COMPOUND_LAPS} laps"
+    cells["fitted"] = cells["reason_skipped"] == ""
+    return cells
 
 
 def tyre_kernel():
@@ -247,3 +270,14 @@ def predict_lap_time(curve, baseline, lap_effect, lap_number, tyre_age):
     curve_mean, curve_sd = predict_tyre_curve(curve, tyre_age)
     lap_time = baseline + lap_effect * np.asarray(lap_number, dtype=float) + curve_mean
     return lap_time, curve_sd
+
+
+def plot_curve(ax, curve, compound_laps, compound, grid):
+    """Draw the laps of one compound, its fitted curve and the 95% band of the curve."""
+    colour = COMPOUND_COLOURS[compound]
+    mean, sd = predict_tyre_curve(curve, grid)
+    ax.scatter(compound_laps["tyre_age"], compound_laps["residual"], s=5, alpha=0.25, color=colour)
+    ax.plot(grid, mean, color=colour, label=f"{compound.lower()} ({len(compound_laps)} laps)")
+    ax.fill_between(grid, mean - 1.96 * sd, mean + 1.96 * sd, color=colour, alpha=0.2)
+    # The dotted line marks the oldest tyre observed: to its right the curve is an extrapolation.
+    ax.axvline(compound_laps["tyre_age"].max(), color=colour, linestyle=":", linewidth=0.9)
