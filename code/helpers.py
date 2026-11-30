@@ -91,6 +91,17 @@ FOLLOWING_GAP = 0.66
 # Simulated runs per duel and pit lap.
 SIMULATION_RUNS = 2000
 
+# Dynamic programming on a grid of gaps (stage 5). The spacing (seconds) is the
+# following gap divided by a whole number plus one half, so that the following
+# gap is a grid point and a gap of 0 lies half-way between two grid points.
+GAP_SPACING = FOLLOWING_GAP / 5.5
+# The grid runs from minus to plus this gap (seconds); beyond it the value of the edge is used.
+GAP_RANGE = 80.0
+# The lap-time noise is cut at this many standard deviations.
+NOISE_CUT = 4.0
+# Two chances that differ by less than this count as equal.
+TIE_TOLERANCE = 1e-9
+
 
 def load_races():
     """Return the race index saved by stage 1 (one row per race)."""
@@ -525,3 +536,139 @@ def simulate_duel(duel, pit_lap, noise_sd, rng, pass_shift=0.0, offset_sd=0.0, n
     if keep_first_run:
         result["first_run"] = pd.DataFrame(first_run)
     return result
+
+
+def candidate_pit_laps(row):
+    """Return the pit laps our car can choose in a duel (a row of duels.parquet)."""
+    # The out-lap must lie inside the duel: a stop on the duel's last lap
+    # would put the pit loss after the end of the duel.
+    return np.arange(int(row.window_first_lap), min(int(row.window_last_lap), int(row.last_lap) - 1) + 1)
+
+
+def gap_grid(spacing=GAP_SPACING, half_range=GAP_RANGE):
+    """Return the grid of gaps (seconds, positive when our car is ahead) for the dynamic programming."""
+    steps = FOLLOWING_GAP / spacing - 0.5
+    if abs(steps - round(steps)) > 1e-9:
+        raise ValueError("the spacing must be FOLLOWING_GAP divided by a whole number plus one half")
+    n_points = int(np.ceil(half_range / spacing))
+    return (np.arange(-n_points, n_points) + 0.5) * spacing
+
+
+def noise_weights(noise_sd, spacing, cut=NOISE_CUT):
+    """Return the probabilities of the noise in the gap after one lap, on whole steps of the grid."""
+    # The gap changes by the difference of two independent lap noises.
+    gap_sd = noise_sd * np.sqrt(2.0)
+    n_steps = int(np.ceil(cut * gap_sd / spacing))
+    steps = np.arange(-n_steps, n_steps + 1) * spacing
+    weights = np.exp(-0.5 * (steps / gap_sd) ** 2)
+    return weights / weights.sum()
+
+
+def expected_value(values, shift, grid, weights):
+    """Return, for every grid gap, the mean of values at that gap plus the shift plus the noise."""
+    n_steps = len(weights) // 2
+    # Beyond the ends of the grid the value of the edge is used.
+    padded = np.concatenate([np.full(n_steps, values[0]), values, np.full(n_steps, values[-1])])
+    # First the average over the noise, on the grid; then the shift, which is
+    # not a whole number of grid steps, by interpolation in the smoothed values.
+    smoothed = np.convolve(padded, weights, mode="valid")
+    return np.interp(grid + shift, grid, smoothed)
+
+
+def value_at_lap_start(values, our_pace, rival_pace, free_lap, duel, grid, weights, pass_shift):
+    """Return the values at the start of a lap from the values at its end, with the lap rules of simulate_duel."""
+    # Without a battle the gap grows by the rival's lap time minus ours.
+    shift = rival_pace - our_pace
+    if free_lap:
+        # In-lap or out-lap of either car: the order follows the lap times.
+        return expected_value(values, shift, grid, weights)
+    ahead_point = int(np.argmin(np.abs(grid - FOLLOWING_GAP)))
+    behind_point = len(grid) - 1 - ahead_point
+    # If the lap ends with our car ahead, it leads by at least the following
+    # gap; if it ends with the rival ahead, our car is at least that far behind.
+    ends_ahead = values.copy()
+    ends_ahead[:ahead_point] = values[ahead_point]
+    ends_behind = values.copy()
+    ends_behind[behind_point + 1:] = values[behind_point]
+    value_ahead = expected_value(ends_ahead, shift, grid, weights)
+    value_behind = expected_value(ends_behind, shift, grid, weights)
+    # The chance that the car behind passes, exactly as in the simulator.
+    # Beyond the largest battle gap it is 0, so it is only worked out for the grid points within that gap.
+    ours_ahead = grid > 0
+    close = np.abs(grid) <= MAX_BATTLE_GAP
+    pace_advantage = np.where(ours_ahead[close], our_pace - rival_pace, rival_pace - our_pace)
+    chance = np.zeros(len(grid))
+    chance[close] = shift_pass_chance(pass_probability(pace_advantage, np.abs(grid[close]), duel["era"], duel["tier"],
+                                                       duel["coefficients"]), pass_shift)
+    # A pass swaps the order; without a pass the order stays.
+    return np.where(ours_ahead, (1 - chance) * value_ahead + chance * value_behind,
+                    (1 - chance) * value_behind + chance * value_ahead)
+
+
+def value_at_gap(values, gap, grid):
+    """Read values given on the grid at one gap, without mixing the two sides of a gap of 0."""
+    half_step = (grid[1] - grid[0]) / 2
+    if abs(gap) < half_step:
+        # As in the simulator, a gap of exactly 0 counts as the rival ahead.
+        gap = half_step if gap > 0 else -half_step
+    return float(np.interp(gap, grid, values))
+
+
+def solve_duel(duel, candidates, noise_sd, pass_shift, spacing=GAP_SPACING):
+    """Solve a duel by backward induction; return the chance of ending ahead for every fixed pit lap and for the optimal policy."""
+    grid = gap_grid(spacing)
+    weights = noise_weights(noise_sd, spacing)
+    laps, rival_pace, rival_pit_lap = duel["laps"], duel["rival_pace"], duel["rival_pit_lap"]
+    n_candidates = len(candidates)
+    # At the end of the duel the value is 1 when our car is ahead and 0 otherwise.
+    end_value = (grid > 0).astype(float)
+
+    # After the stop nothing is left to decide. For every candidate pit lap, go
+    # back from the last lap to the in-lap: the values at the start of the in-lap.
+    stop_value = np.empty((n_candidates, len(grid)))
+    for c, pit_lap in enumerate(candidates):
+        our_pace, our_pit_lap, _ = duel_car_pace(duel, pit_lap)
+        values = end_value
+        for i in range(len(laps) - 1, int(pit_lap - laps[0]) - 1, -1):
+            values = value_at_lap_start(values, our_pace[i], rival_pace[i], our_pit_lap[i] or rival_pit_lap[i],
+                                        duel, grid, weights, pass_shift)
+        stop_value[c] = values
+
+    # Before the stop our car is on its old tyres: its pace on these laps is the pace with the latest stop.
+    old_tyre_pace = duel_car_pace(duel, candidates[-1])[0]
+    # fixed_value[c]: chance of ending ahead when the stop is fixed on candidate c.
+    # stop_share[c]: chance that the optimal policy stops on candidate c.
+    # Both are moved back lap by lap; on the last candidate lap our car must stop.
+    fixed_value = stop_value.copy()
+    policy_value = stop_value[-1].copy()
+    stop_share = np.zeros((n_candidates, len(grid)))
+    stop_share[-1] = 1.0
+    policy = np.zeros((n_candidates, len(grid)), dtype=bool)
+    policy[-1] = True
+    for c in range(n_candidates - 2, -1, -1):
+        i = int(candidates[c] - laps[0])
+        # One lap of staying out, for everything that happens on later laps.
+        for later in range(c + 1, n_candidates):
+            fixed_value[later] = value_at_lap_start(fixed_value[later], old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
+                                                    duel, grid, weights, pass_shift)
+            stop_share[later] = value_at_lap_start(stop_share[later], old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
+                                                   duel, grid, weights, pass_shift)
+        stay_value = value_at_lap_start(policy_value, old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
+                                        duel, grid, weights, pass_shift)
+        # Stop only where stopping is strictly better: on a tie the car stays out.
+        policy[c] = stop_value[c] > stay_value + TIE_TOLERANCE
+        policy_value = np.where(policy[c], stop_value[c], stay_value)
+        stop_share[c + 1:, policy[c]] = 0.0
+        stop_share[c] = policy[c]
+
+    start_gap = duel["start_gap"]
+    return {
+        "grid": grid,
+        "candidates": np.asarray(candidates),
+        # Read at the real gap at the start of the duel.
+        "fixed_lap_chance": np.array([value_at_gap(values, start_gap, grid) for values in fixed_value]),
+        "policy_chance": value_at_gap(policy_value, start_gap, grid),
+        "stop_lap_share": np.array([value_at_gap(values, start_gap, grid) for values in stop_share]),
+        # policy[c, g]: stop on candidate lap c when the gap at the start of that lap is grid[g].
+        "policy": policy,
+    }
