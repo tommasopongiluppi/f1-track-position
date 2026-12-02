@@ -486,6 +486,37 @@ def shift_pass_chance(chance, shift):
     return odds / (1.0 + odds)
 
 
+def simulate_lap(gap, our_pace, rival_pace, free_lap, duel, noise_sd, rng, pass_shift=0.0, our_offset=0.0, rival_offset=0.0):
+    """Simulate one lap of a duel for many runs; return the gap at its end, both lap times, the pass chance and who passed."""
+    # One value per run in gap. our_pace and free_lap can be one value for all runs or one value per run.
+    n_runs = len(gap)
+    our_time = our_pace + our_offset + rng.normal(0.0, noise_sd, n_runs)
+    rival_time = rival_pace + rival_offset + rng.normal(0.0, noise_sd, n_runs)
+    # In-lap or out-lap of either car: no battle on track, the order
+    # follows the lap times. This is how an undercut works.
+    free_gap = gap + rival_time - our_time
+    if np.all(free_lap):
+        return free_gap, our_time, rival_time, np.zeros(n_runs), np.zeros(n_runs, dtype=bool)
+    ours_ahead = gap > 0
+    distance = np.abs(gap)
+    # As in the overtaking model: predicted pace of the car ahead minus that of the car behind.
+    pace_advantage = np.where(ours_ahead, our_pace - rival_pace, rival_pace - our_pace)
+    chance = pass_probability(pace_advantage, distance, duel["era"], duel["tier"], duel["coefficients"])
+    # The shift is calibrated in 05a so that the simulated number of passes matches the real one;
+    # pass_probability itself and the stage 4 results stay as they are.
+    chance = np.where(free_lap, 0.0, shift_pass_chance(chance, pass_shift))
+    passed = rng.random(n_runs) < chance
+    # Where the car behind would end the lap if the car ahead were not
+    # in its way (negative: it would be in front).
+    free_distance = distance + np.where(ours_ahead, rival_time - our_time, our_time - rival_time)
+    # Without a pass it cannot come closer than the following gap;
+    # after a pass it leads by what its lap time gives, at least by that gap.
+    distance = np.where(passed, np.maximum(-free_distance, FOLLOWING_GAP), np.maximum(free_distance, FOLLOWING_GAP))
+    ours_ahead = ours_ahead != passed
+    battle_gap = np.where(ours_ahead, distance, -distance)
+    return np.where(free_lap, free_gap, battle_gap), our_time, rival_time, chance, passed
+
+
 def simulate_duel(duel, pit_lap, noise_sd, rng, pass_shift=0.0, offset_sd=0.0, n_runs=SIMULATION_RUNS, keep_first_run=False):
     """Simulate a duel n_runs times with our car stopping on pit_lap; return the chance that it ends ahead and the passes per run."""
     our_pace, our_pit_lap, our_tyre_age = duel_car_pace(duel, pit_lap)
@@ -498,33 +529,10 @@ def simulate_duel(duel, pit_lap, noise_sd, rng, pass_shift=0.0, offset_sd=0.0, n
     passes = np.zeros(n_runs)
     first_run = []
     for i, lap in enumerate(duel["laps"]):
-        our_time = our_pace[i] + our_offset + rng.normal(0.0, noise_sd, n_runs)
-        rival_time = rival_pace[i] + rival_offset + rng.normal(0.0, noise_sd, n_runs)
-        if our_pit_lap[i] or rival_pit_lap[i]:
-            # In-lap or out-lap of either car: no battle on track, the order
-            # follows the lap times. This is how an undercut works.
-            chance = np.zeros(n_runs)
-            passed = np.zeros(n_runs, dtype=bool)
-            gap = gap + rival_time - our_time
-        else:
-            ours_ahead = gap > 0
-            distance = np.abs(gap)
-            # As in the overtaking model: predicted pace of the car ahead minus that of the car behind.
-            pace_advantage = np.where(ours_ahead, our_pace[i] - rival_pace[i], rival_pace[i] - our_pace[i])
-            chance = pass_probability(pace_advantage, distance, duel["era"], duel["tier"], duel["coefficients"])
-            # The shift is calibrated in 05a so that the simulated number of passes matches the real one;
-            # pass_probability itself and the stage 4 results stay as they are.
-            chance = shift_pass_chance(chance, pass_shift)
-            passed = rng.random(n_runs) < chance
-            # Where the car behind would end the lap if the car ahead were not
-            # in its way (negative: it would be in front).
-            free_distance = distance + np.where(ours_ahead, rival_time - our_time, our_time - rival_time)
-            # Without a pass it cannot come closer than the following gap;
-            # after a pass it leads by what its lap time gives, at least by that gap.
-            distance = np.where(passed, np.maximum(-free_distance, FOLLOWING_GAP), np.maximum(free_distance, FOLLOWING_GAP))
-            ours_ahead = ours_ahead != passed
-            gap = np.where(ours_ahead, distance, -distance)
-            passes = passes + passed
+        gap, our_time, rival_time, chance, passed = simulate_lap(
+            gap, our_pace[i], rival_pace[i], bool(our_pit_lap[i] or rival_pit_lap[i]), duel, noise_sd, rng,
+            pass_shift, our_offset, rival_offset)
+        passes = passes + passed
         if keep_first_run:
             first_run.append({"lap": lap, "our_compound": duel["compounds"][0 if lap <= pit_lap else 1],
                               "our_tyre_age": our_tyre_age[i], "our_time": our_time[0],
@@ -645,6 +653,8 @@ def solve_duel(duel, candidates, noise_sd, pass_shift, spacing=GAP_SPACING):
     stop_share[-1] = 1.0
     policy = np.zeros((n_candidates, len(grid)), dtype=bool)
     policy[-1] = True
+    # stay_value[c]: chance of ending ahead when our car stays out on candidate c and follows the optimal policy afterwards.
+    stay_value = np.full((n_candidates, len(grid)), np.nan)
     for c in range(n_candidates - 2, -1, -1):
         i = int(candidates[c] - laps[0])
         # One lap of staying out, for everything that happens on later laps.
@@ -653,11 +663,11 @@ def solve_duel(duel, candidates, noise_sd, pass_shift, spacing=GAP_SPACING):
                                                     duel, grid, weights, pass_shift)
             stop_share[later] = value_at_lap_start(stop_share[later], old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
                                                    duel, grid, weights, pass_shift)
-        stay_value = value_at_lap_start(policy_value, old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
-                                        duel, grid, weights, pass_shift)
+        stay_value[c] = value_at_lap_start(policy_value, old_tyre_pace[i], rival_pace[i], rival_pit_lap[i],
+                                           duel, grid, weights, pass_shift)
         # Stop only where stopping is strictly better: on a tie the car stays out.
-        policy[c] = stop_value[c] > stay_value + TIE_TOLERANCE
-        policy_value = np.where(policy[c], stop_value[c], stay_value)
+        policy[c] = stop_value[c] > stay_value[c] + TIE_TOLERANCE
+        policy_value = np.where(policy[c], stop_value[c], stay_value[c])
         stop_share[c + 1:, policy[c]] = 0.0
         stop_share[c] = policy[c]
 
@@ -671,4 +681,8 @@ def solve_duel(duel, candidates, noise_sd, pass_shift, spacing=GAP_SPACING):
         "stop_lap_share": np.array([value_at_gap(values, start_gap, grid) for values in stop_share]),
         # policy[c, g]: stop on candidate lap c when the gap at the start of that lap is grid[g].
         "policy": policy,
+        # The values behind the policy, on the grid, at the start of each candidate lap: stopping on it, and
+        # staying out (empty on the last candidate lap, where our car must stop).
+        "stop_value": stop_value,
+        "stay_value": stay_value,
     }
