@@ -686,3 +686,37 @@ def solve_duel(duel, candidates, noise_sd, pass_shift, spacing=GAP_SPACING):
         "stop_value": stop_value,
         "stay_value": stay_value,
     }
+
+
+def demean_within_races(values, race):
+    """Subtract from every column its mean within each race (this is what race fixed effects do)."""
+    values = pd.DataFrame(values)
+    return values - values.groupby(np.asarray(race)).transform("mean")
+
+
+def fit_linear(x, y):
+    """Return the least-squares coefficients of y on the columns of x (one column of coefficients per column of y)."""
+    # A column that is all zero or repeats another one (possible in a resample) gets
+    # the smallest coefficient that fits; the other coefficients are not affected.
+    return np.linalg.lstsq(np.asarray(x, dtype=float), np.asarray(y, dtype=float), rcond=None)[0]
+
+
+def draw_races(race, n_resamples, seed=RANDOM_SEED):
+    """Return, for every resample, the row positions of as many whole races as the data has, drawn with replacement."""
+    rows_of_race = pd.Series(np.arange(len(race))).groupby(np.asarray(race)).indices
+    races = np.array(sorted(rows_of_race))
+    rng = np.random.default_rng(seed)
+    return [np.concatenate([rows_of_race[drawn] for drawn in rng.choice(races, size=len(races), replace=True)])
+            for _ in range(n_resamples)]
+
+
+def bootstrap_summary(estimate, draws):
+    """Return the 95% percentile interval, the standard error and the two-sided p-value of estimates from their resampled values."""
+    # draws has one row per resample and one column per estimate.
+    draws = np.asarray(draws, dtype=float)
+    low, high = np.percentile(draws, [2.5, 97.5], axis=0)
+    # Twice the smaller share of resampled values on one side of zero, and never below 1 / (resamples + 1).
+    one_sided = np.minimum((draws <= 0).mean(axis=0), (draws >= 0).mean(axis=0))
+    p_value = np.clip(2 * one_sided, 1 / (len(draws) + 1), 1.0)
+    return pd.DataFrame({"coefficient": np.asarray(estimate, dtype=float), "se_bootstrap": draws.std(axis=0, ddof=1),
+                         "ci_low": low, "ci_high": high, "p_value": p_value})
