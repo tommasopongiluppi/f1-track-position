@@ -1,0 +1,39 @@
+year,circuit,wet_race,lap_number,cars,two_lap_rule,slow_field_lap,outliers,median_lap_time
+2023,Interlagos,False,3,2,2,False,0,106.4875
+2023,Interlagos,False,4,17,17,False,0,82.275
+2023,Interlagos,False,5,15,15,False,0,77.111
+2023,Melbourne,False,9,17,17,False,0,194.742
+2023,Melbourne,False,10,18,18,True,16,91.2915
+2023,Melbourne,False,11,18,1,False,0,85.0495
+2023,Melbourne,False,56,14,14,False,0,204.894
+2023,Melbourne,False,57,4,4,False,0,
+2023,Melbourne,False,58,10,10,False,0,160.527
+2023,Mexico City,False,2,1,1,False,0,
+2023,Mexico City,False,36,18,18,False,0,138.20600000000002
+2023,Mexico City,False,37,18,18,False,0,84.10149999999999
+2023,Zandvoort,True,65,10,10,False,0,157.66750000000002
+2023,Zandvoort,True,66,17,17,True,9,130.646
+2023,Zandvoort,True,67,17,7,False,8,88.708
+2024,Interlagos,True,31,1,1,False,0,
+2024,Interlagos,True,34,16,16,False,0,97.756
+2024,Interlagos,True,35,16,16,True,14,91.5175
+2024,Interlagos,True,36,16,0,False,3,88.8245
+2024,Monte Carlo,False,2,16,16,False,0,145.266
+2024,Monte Carlo,False,3,16,16,True,16,87.6985
+2024,Monte Carlo,False,4,16,0,False,0,83.3065
+2024,Suzuka,False,3,18,18,False,0,153.011
+2024,Suzuka,False,4,18,18,False,0,99.042
+2026,Mexico City,False,46,2,2,False,0,166.071
+2026,Mexico City,False,47,19,19,False,2,132.77
+2026,Mexico City,False,48,17,17,False,0,81.3765
+2026,Monte Carlo,False,69,16,16,False,0,92.8325
+2026,Monte Carlo,False,70,16,16,True,15,159.127
+2026,Monte Carlo,False,71,16,0,True,14,89.062
+2026,Monte Carlo,False,72,15,0,False,0,79.275
+2026,Monza,False,5,21,21,False,0,197.751
+2026,Monza,False,6,21,21,True,21,147.85
+2026,Monza,False,7,21,0,False,0,88.252
+2026,Zandvoort,False,3,1,1,False,0,
+2026,Zandvoort,False,4,20,20,False,0,167.724
+2026,Zandvoort,False,5,20,20,True,17,85.94
+2026,Zandvoort,False,6,20,0,False,0,79.4365

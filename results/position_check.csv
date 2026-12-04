@@ -1,0 +1,190 @@
+year,circuit,lap_number,driver,position,openf1,openf1_5s_later,gap_ahead,gap_behind,track_status,category
+2023,Baku,43,HUL,11,10,10,0.14,0.86,green,near dead heat
+2023,Interlagos,1,TSU,10,11,11,4.062,1.704,safety_car,lap 1
+2023,Interlagos,1,GAS,11,12,12,1.704,0.515,safety_car,lap 1
+2023,Interlagos,1,BOT,12,13,13,0.515,4.672,safety_car,lap 1
+2023,Interlagos,1,ZHO,13,14,14,4.672,1.062,safety_car,lap 1
+2023,Interlagos,1,SAR,14,15,15,1.062,3.11,safety_car,lap 1
+2023,Interlagos,1,HUL,15,17,17,3.11,1643.62,safety_car,lap 1
+2023,Interlagos,4,HUL,11,12,12,0.093,0.0,green,shared lap end
+2023,Interlagos,4,TSU,12,11,11,0.0,0.625,green,shared lap end
+2023,Interlagos,12,OCO,11,10,10,0.094,1.156,green,near dead heat
+2023,Interlagos,71,PER,3,4,4,25.85,0.025,green,at or after the chequered flag
+2023,Interlagos,71,ALO,4,3,3,0.025,6.715,green,at or after the chequered flag
+2023,Jeddah,45,MAG,10,11,11,7.969,0.0,green,shared lap end
+2023,Jeddah,45,TSU,11,10,10,0.0,5.578,green,shared lap end
+2023,Lusail,57,PER,11,9,9,2.893,0.925,green,at or after the chequered flag
+2023,Lusail,57,ZHO,12,10,10,0.925,4.886,green,at or after the chequered flag
+2023,Miami,20,ALO,2,3,2,3.484,0.516,green,feed late by up to 2 s
+2023,Monza,50,LAW,12,13,13,1.953,1.44,green,race with laps missing at the source
+2023,Monza,50,SAR,13,12,12,1.44,7.579,green,race with laps missing at the source
+2023,Monza,50,GAS,15,16,16,0.888,2.959,green,race with laps missing at the source
+2023,Monza,50,STR,16,15,15,2.959,5.482,green,race with laps missing at the source
+2023,Sakhir,30,ZHO,10,9,9,0.125,5.953,green,near dead heat
+2023,Spielberg,70,PIA,18,17,17,1.712,5.526,green,at or after the chequered flag
+2023,Zandvoort,1,SAR,13,14,13,0.609,0.0,green,lap 1
+2023,Zandvoort,1,PER,14,13,14,0.0,3.125,green,lap 1
+2023,Zandvoort,11,PIA,10,11,9,1.031,0.0,green,shared lap end
+2023,Zandvoort,11,OCO,11,10,10,0.0,1.328,green,shared lap end
+2023,Zandvoort,28,HAM,12,11,11,0.344,1.171,green,other
+2023,Zandvoort,72,LAW,14,13,13,1.334,0.193,green,at or after the chequered flag
+2023,Zandvoort,72,MAG,15,14,14,0.193,0.98,green,at or after the chequered flag
+2023,Zandvoort,72,BOT,16,15,15,0.98,28.379,green,at or after the chequered flag
+2024,Baku,1,NOR,11,12,12,3.828,0.0,green,lap 1
+2024,Baku,1,TSU,12,11,11,0.0,0.158,green,lap 1
+2024,Baku,10,COL,9,10,10,3.161,0.0,green,shared lap end
+2024,Baku,10,NOR,10,9,9,0.0,3.345,green,shared lap end
+2024,Baku,15,NOR,6,5,6,0.207,7.542,green,near dead heat
+2024,Baku,48,LEC,3,2,2,0.119,0.754,green,near dead heat
+2024,Catalunya,15,RUS,4,5,5,0.961,0.381,green,in-lap or out-lap
+2024,Catalunya,19,ALO,10,11,11,0.406,0.977,green,in-lap or out-lap
+2024,Hungaroring,7,TSU,9,10,8,1.957,0.819,green,other
+2024,Hungaroring,28,ALO,10,11,10,10.555,1.115,green,feed late by up to 5 s
+2024,Hungaroring,28,STR,11,12,10,1.115,1.199,green,other
+2024,Hungaroring,45,TSU,9,10,9,16.926,1.277,green,feed late by up to 5 s
+2024,Hungaroring,47,NOR,3,4,2,8.872,2.938,green,other
+2024,Imola,8,ZHO,16,18,16,0.134,0.865,green,near dead heat
+2024,Imola,8,SAR,17,19,16,0.865,0.0,green,shared lap end
+2024,Imola,12,PER,9,10,9,1.835,2.863,green,feed late by up to 5 s
+2024,Imola,13,PER,8,9,8,10.633,2.823,green,feed late by up to 2 s
+2024,Imola,21,HAM,6,7,6,4.72,3.062,green,feed late by up to 2 s
+2024,Jeddah,50,ALB,12,11,11,2.616,,green,at or after the chequered flag
+2024,Las Vegas,17,LAW,14,15,13,1.424,0.0,green,shared lap end
+2024,Las Vegas,17,MAG,15,14,15,0.0,3.035,green,shared lap end
+2024,Monte Carlo,1,SAI,3,16,3,3.944,5.453,red,lap 1
+2024,Monte Carlo,50,BOT,14,15,14,0.64,0.331,green,feed late by up to 2 s
+2024,Monza,53,ALB,10,9,9,9.147,1.016,green,at or after the chequered flag
+2024,Monza,53,COL,13,12,12,2.916,,green,at or after the chequered flag
+2024,Sakhir,20,BOT,17,18,17,4.469,0.545,green,feed late by up to 5 s
+2024,Sakhir,20,GAS,18,19,18,0.545,1.262,green,feed late by up to 5 s
+2024,Sakhir,30,GAS,15,16,14,0.279,1.881,green,near dead heat
+2024,Sakhir,32,ALB,11,12,11,7.098,1.45,green,feed late by up to 2 s
+2024,Sakhir,32,RIC,12,13,12,1.45,0.199,green,near dead heat
+2024,Silverstone,37,RIC,12,13,12,3.063,0.347,green,feed late by up to 5 s
+2024,Singapore,10,STR,17,18,17,1.409,1.287,green,feed late by up to 2 s
+2024,Spielberg,10,ALB,14,15,13,0.629,0.0,green,shared lap end
+2024,Spielberg,10,RIC,15,14,16,0.0,0.725,green,shared lap end
+2024,Suzuka,2,STR,17,12,12,91.281,31.739,red,red-flag lap
+2024,Suzuka,2,TSU,18,9,9,31.739,,red,red-flag lap
+2024,Zandvoort,23,HAM,10,9,11,0.324,2.475,green,feed late by up to 2 s
+2024,Zandvoort,70,ZHO,20,12,13,32.888,,green,at or after the chequered flag
+2024,Zandvoort,71,GAS,9,10,2,34.705,4.904,green,at or after the chequered flag
+2024,Zandvoort,71,ALO,10,11,3,4.904,5.715,green,at or after the chequered flag
+2024,Zandvoort,71,HUL,11,12,5,5.715,1.403,green,at or after the chequered flag
+2024,Zandvoort,71,STR,12,13,8,1.403,0.441,green,at or after the chequered flag
+2024,Zandvoort,71,RIC,13,14,7,0.441,19.726,green,at or after the chequered flag
+2024,Zandvoort,71,ALB,14,16,13,19.726,6.106,green,at or after the chequered flag
+2024,Zandvoort,71,OCO,15,17,15,6.106,17.567,green,at or after the chequered flag
+2024,Zandvoort,71,SAR,16,18,16,17.567,0.692,green,at or after the chequered flag
+2024,Zandvoort,71,TSU,17,19,17,0.692,0.649,green,at or after the chequered flag
+2024,Zandvoort,71,MAG,18,20,20,0.649,,green,at or after the chequered flag
+2024,Zandvoort,72,LEC,3,9,3,2.497,1.932,green,at or after the chequered flag
+2024,Zandvoort,72,PIA,4,10,4,1.932,4.709,green,at or after the chequered flag
+2024,Zandvoort,72,SAI,5,11,5,4.709,7.538,green,at or after the chequered flag
+2024,Zandvoort,72,PER,6,13,6,7.538,5.074,green,at or after the chequered flag
+2024,Zandvoort,72,HAM,8,17,8,4.935,,green,at or after the chequered flag
+2025,Baku,21,LAW,9,10,10,5.236,0.055,green,near dead heat
+2025,Baku,21,ANT,10,9,9,0.055,0.459,green,near dead heat
+2025,Baku,32,OCO,14,13,13,0.065,1.854,green,near dead heat
+2025,Baku,51,BOR,12,11,11,4.773,0.673,green,at or after the chequered flag
+2025,Baku,51,BEA,13,12,12,0.673,9.31,green,at or after the chequered flag
+2025,Catalunya,19,HUL,11,12,10,0.191,1.496,green,near dead heat
+2025,Catalunya,66,COL,16,15,15,2.198,0.928,green,at or after the chequered flag
+2025,Catalunya,66,OCO,17,16,16,0.928,,green,at or after the chequered flag
+2025,Interlagos,10,HAM,14,15,15,1.028,0.011,green,near dead heat
+2025,Interlagos,10,COL,15,14,14,0.011,3.186,green,near dead heat
+2025,Jeddah,27,LAW,14,15,14,4.062,0.0,green,shared lap end
+2025,Jeddah,27,DOO,15,14,15,0.0,1.797,green,shared lap end
+2025,Las Vegas,50,PIA,5,4,4,2.171,3.008,green,at or after the chequered flag
+2025,Mexico City,26,RUS,10,11,11,2.841,1.297,green,in-lap or out-lap
+2025,Mexico City,27,RUS,10,11,9,0.385,1.568,green,other
+2025,Miami,25,HAM,1,10,8,,6.414,green,race with laps missing at the source
+2025,Miami,25,HUL,2,11,10,6.414,4.143,green,race with laps missing at the source
+2025,Miami,25,BEA,3,12,12,4.143,0.271,green,race with laps missing at the source
+2025,Miami,25,GAS,4,13,13,0.271,3.524,green,race with laps missing at the source
+2025,Miami,25,ALO,5,14,14,3.524,3.527,green,race with laps missing at the source
+2025,Miami,25,HAD,6,15,15,3.527,0.847,green,race with laps missing at the source
+2025,Miami,25,OCO,7,16,16,0.847,3.676,green,race with laps missing at the source
+2025,Miami,25,BOR,8,17,17,3.676,5.113,green,race with laps missing at the source
+2025,Miami,25,STR,9,18,18,5.113,10.785,green,race with laps missing at the source
+2025,Miami,25,LAW,10,19,19,10.785,,green,race with laps missing at the source
+2025,Monte Carlo,44,BEA,15,16,15,1.0,0.719,green,feed late by up to 2 s
+2025,Monte Carlo,44,COL,16,17,16,0.719,1.203,green,feed late by up to 2 s
+2025,Monte Carlo,44,BOR,17,18,17,1.203,13.536,green,feed late by up to 2 s
+2025,Monte Carlo,76,ALB,9,4,4,21.714,3.313,green,at or after the chequered flag
+2025,Monte Carlo,76,SAI,10,5,5,3.313,18.713,green,at or after the chequered flag
+2025,Monte Carlo,76,RUS,11,7,7,18.713,20.781,green,at or after the chequered flag
+2025,Monte Carlo,76,BEA,12,9,9,20.781,2.477,green,at or after the chequered flag
+2025,Monte Carlo,76,COL,13,10,10,2.477,11.276,green,at or after the chequered flag
+2025,Montreal,13,ANT,1,2,1,,1.625,green,feed late by up to 2 s
+2025,Monza,53,BOR,9,8,8,3.562,5.499,green,at or after the chequered flag
+2025,Sakhir,14,LAW,13,14,14,0.456,0.0,green,shared lap end
+2025,Sakhir,14,ANT,14,13,11,0.0,1.468,green,shared lap end
+2025,Sakhir,42,RUS,3,2,2,0.652,0.705,green,time_mismatch
+2025,Sakhir,43,RUS,4,2,2,1.153,2.88,green,time_mismatch
+2025,Sakhir,47,RUS,4,2,2,0.518,4.372,green,time_mismatch
+2025,Sakhir,52,RUS,3,2,2,0.292,1.228,green,time_mismatch
+2025,Sakhir,54,RUS,3,2,2,0.337,2.923,green,other
+2025,Sakhir,57,DOO,14,13,13,3.342,0.654,green,at or after the chequered flag
+2025,Sakhir,57,HUL,15,14,14,0.654,2.923,green,at or after the chequered flag
+2025,Sakhir,57,HAD,16,15,15,2.923,4.0,green,at or after the chequered flag
+2025,Sakhir,57,ALO,17,16,16,4.0,5.105,green,at or after the chequered flag
+2025,Shanghai,1,DOO,16,17,17,0.455,0.0,green,lap 1
+2025,Shanghai,1,BEA,17,16,16,0.0,0.987,green,lap 1
+2025,Silverstone,20,GAS,7,6,6,0.172,0.656,safety_car,near dead heat
+2025,Spielberg,52,PIA,2,1,1,0.171,32.662,green,near dead heat
+2025,Yas Marina Circuit,8,HAM,15,14,15,0.217,0.495,green,near dead heat
+2025,Zandvoort,52,BEA,10,9,9,0.266,0.531,green,near dead heat
+2025,Zandvoort,72,BEA,7,6,6,2.008,0.404,green,at or after the chequered flag
+2025,Zandvoort,72,STR,8,7,7,0.404,2.136,green,at or after the chequered flag
+2025,Zandvoort,72,ALO,9,8,8,2.136,1.839,green,at or after the chequered flag
+2025,Zandvoort,72,TSU,10,9,9,1.839,0.594,green,at or after the chequered flag
+2025,Zandvoort,72,OCO,11,10,10,0.594,0.259,green,at or after the chequered flag
+2025,Zandvoort,72,COL,12,11,11,0.259,2.53,green,at or after the chequered flag
+2025,Zandvoort,72,LAW,13,12,12,2.53,0.381,green,at or after the chequered flag
+2025,Zandvoort,72,SAI,14,13,13,0.381,2.229,green,at or after the chequered flag
+2025,Zandvoort,72,HUL,15,14,14,2.229,2.249,green,at or after the chequered flag
+2025,Zandvoort,72,BOR,16,15,15,2.249,1.78,green,at or after the chequered flag
+2026,Baku,3,HAD,3,4,3,0.78,0.0,green,shared lap end
+2026,Baku,3,LEC,4,3,4,0.0,0.95,green,shared lap end
+2026,Baku,16,BOR,17,18,18,3.137,0.213,green,near dead heat
+2026,Baku,16,SAI,18,17,17,0.213,1.731,green,near dead heat
+2026,Baku,35,LAW,13,12,13,0.293,0.271,safety_car,near dead heat
+2026,Baku,38,LEC,3,4,5,0.454,0.134,safety_car,near dead heat
+2026,Baku,38,PIA,4,3,3,0.134,0.063,safety_car,near dead heat
+2026,Baku,38,HAD,5,4,4,0.063,0.278,safety_car,near dead heat
+2026,Baku,51,VER,1,2,2,,0.003,green,at or after the chequered flag
+2026,Baku,51,RUS,2,1,1,0.003,10.584,green,at or after the chequered flag
+2026,Hungaroring,40,VER,1,2,2,,3.365,green,other
+2026,Hungaroring,40,ANT,2,3,3,3.365,7.067,green,other
+2026,Hungaroring,40,NOR,3,1,1,7.067,2.13,green,in-lap or out-lap
+2026,Hungaroring,41,NOR,3,1,2,4.825,3.725,green,other
+2026,Hungaroring,70,LEC,5,4,4,4.285,31.54,green,at or after the chequered flag
+2026,Las Vegas,50,COL,7,6,6,0.292,4.914,green,at or after the chequered flag
+2026,Las Vegas,50,HAM,8,7,7,4.914,0.056,green,at or after the chequered flag
+2026,Las Vegas,50,SAI,9,8,8,0.056,0.602,green,at or after the chequered flag
+2026,Las Vegas,50,RUS,10,9,9,0.602,9.163,green,at or after the chequered flag
+2026,Monte Carlo,9,ALO,16,17,16,5.375,3.391,green,feed late by up to 2 s
+2026,Monte Carlo,78,HAD,4,3,3,3.055,0.886,green,at or after the chequered flag
+2026,Monte Carlo,78,PIA,5,4,4,0.886,2.307,green,at or after the chequered flag
+2026,Monte Carlo,78,LAW,6,5,5,2.307,2.393,green,at or after the chequered flag
+2026,Monte Carlo,78,LIN,7,6,6,2.393,4.354,green,at or after the chequered flag
+2026,Montreal,14,OCO,13,14,14,0.75,0.0,green,shared lap end
+2026,Montreal,14,SAI,14,13,13,0.0,5.953,green,shared lap end
+2026,Monza,6,LIN,7,6,8,0.127,0.12,green,near dead heat
+2026,Monza,6,STR,18,19,19,0.337,0.0,green,shared lap end
+2026,Monza,6,ALB,19,18,20,0.0,0.107,green,shared lap end
+2026,Shanghai,1,VER,12,13,12,0.57,0.0,green,lap 1
+2026,Shanghai,1,BEA,13,12,13,0.0,0.375,green,lap 1
+2026,Silverstone,52,PIA,12,11,11,0.511,0.394,safety_car,at or after the chequered flag
+2026,Silverstone,52,SAI,13,12,12,0.394,0.926,safety_car,at or after the chequered flag
+2026,Silverstone,52,BEA,14,13,13,0.926,0.207,safety_car,at or after the chequered flag
+2026,Silverstone,52,OCO,15,14,14,0.207,1.967,safety_car,at or after the chequered flag
+2026,Silverstone,52,PER,16,15,15,1.967,0.703,safety_car,at or after the chequered flag
+2026,Spa-Francorchamps,15,BOR,9,10,9,0.755,0.0,green,shared lap end
+2026,Spa-Francorchamps,15,LAW,10,9,10,0.0,2.199,green,shared lap end
+2026,Suzuka,13,LAW,22,12,12,30.921,,green,time_mismatch
+2026,Suzuka,16,LAW,19,12,12,7.003,1.227,green,time_mismatch
+2026,Suzuka,35,LAW,18,9,9,6.37,4.476,green,time_mismatch
+2026,Suzuka,45,LAW,17,9,9,2.194,10.592,green,time_mismatch
+2026,Zandvoort,4,LIN,20,8,8,51.668,,green,other

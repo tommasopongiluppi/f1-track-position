@@ -1,0 +1,25 @@
+year,circuit,stops,cars,first_in_lap,last_in_lap,median_pit_duration,with_stop_duration
+2023,Sakhir,1,1,15,15,,0
+2023,Silverstone,1,1,36,36,34.3,0
+2023,Spielberg,19,19,2,2,16.7,0
+2023,Suzuka,1,1,2,2,32.7,0
+2024,Imola,1,1,23,23,38.4,0
+2024,Las Vegas,1,1,11,11,15.7,0
+2024,Lusail,34,17,35,47,26.15,1
+2024,Miami,1,1,31,31,30.7,0
+2024,Suzuka,1,1,11,11,26.6,0
+2024,Yas Marina Circuit,2,1,24,29,27.441000000000003,2
+2025,Catalunya,1,1,26,26,37.674,1
+2025,Lusail,1,1,40,40,37.513,1
+2025,Melbourne,25,13,3,4,14.2,0
+2025,Mexico City,1,1,56,56,17.9,0
+2025,Montreal,49,17,66,69,18.2,0
+2026,Baku,15,15,36,36,15.3,0
+2026,Melbourne,1,1,13,13,,0
+2026,Mexico City,1,1,59,59,34.5,0
+2026,Miami,1,1,30,30,17.1,0
+2026,Monte Carlo,31,17,9,72,21.4,0
+2026,Montreal,1,1,62,62,34.8,0
+2026,Silverstone,1,1,43,43,33.65,1
+2026,Suzuka,3,1,46,48,26.0,0
+2026,Zandvoort,1,1,8,8,12.0,0

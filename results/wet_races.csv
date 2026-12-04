@@ -1,0 +1,16 @@
+year,circuit,laps,wet_tyre_laps,laps_with_rainfall,wet_race,wet_tyre_share
+2023,Monte Carlo,1515,442,293,True,0.292
+2023,Spa-Francorchamps,817,0,96,False,0.0
+2023,Zandvoort,1344,327,289,True,0.243
+2024,Catalunya,1310,0,5,False,0.0
+2024,Interlagos,1136,1134,833,True,0.998
+2024,Montreal,1272,844,324,True,0.664
+2024,Silverstone,961,234,411,True,0.243
+2025,Melbourne,926,681,292,True,0.735
+2025,Miami,559,0,51,False,0.0
+2025,Silverstone,826,607,98,True,0.735
+2025,Spa-Francorchamps,879,20,0,True,0.023
+2026,Interlagos,1436,514,11,True,0.358
+2026,Kuala Lumpur,1145,20,0,True,0.017
+2026,Montreal,1211,14,0,True,0.012
+2026,Zandvoort,1372,0,160,False,0.0

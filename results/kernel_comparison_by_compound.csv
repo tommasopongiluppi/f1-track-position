@@ -1,0 +1,25 @@
+race,compound,kernel,laps,drivers,log_marginal_likelihood,held_out_rmse,length_scale_at_bound,parameters_at_bound,held_out_refits,refits_at_bound,fitted_kernel
+2025 Sakhir (high wear),HARD,RBF + White,136,14,-50.797,0.366,False,,14,0,6.75**2 * RBF(length_scale=80.8) + WhiteKernel(noise_level=0.108)
+2025 Sakhir (high wear),HARD,Matern(1.5) + White,136,14,-51.831,0.372,False,,14,0,"5.47**2 * Matern(length_scale=110, nu=1.5) + WhiteKernel(noise_level=0.107)"
+2025 Sakhir (high wear),HARD,RBF + DotProduct + White,136,14,-49.152,0.363,False,,14,4,2.2**2 * RBF(length_scale=142) + 0.133**2 * DotProduct(sigma_0=1.04) + WhiteKernel(noise_level=0.107)
+2025 Sakhir (high wear),MEDIUM,RBF + White,191,15,-161.057,0.412,False,,15,0,1.52**2 * RBF(length_scale=6.15) + WhiteKernel(noise_level=0.275)
+2025 Sakhir (high wear),MEDIUM,Matern(1.5) + White,191,15,-159.553,0.395,False,,15,0,"2.15**2 * Matern(length_scale=20.8, nu=1.5) + WhiteKernel(noise_level=0.272)"
+2025 Sakhir (high wear),MEDIUM,RBF + DotProduct + White,191,15,-159.247,0.405,True,rbf_length_scale (lower),15,14,0.489**2 * RBF(length_scale=5) + 0.142**2 * DotProduct(sigma_0=12) + WhiteKernel(noise_level=0.276)
+2025 Sakhir (high wear),SOFT,RBF + White,56,9,-27.825,0.573,False,,9,0,1.66**2 * RBF(length_scale=7.55) + WhiteKernel(noise_level=0.108)
+2025 Sakhir (high wear),SOFT,Matern(1.5) + White,56,9,-28.149,0.53,False,,9,0,"2.93**2 * Matern(length_scale=32.8, nu=1.5) + WhiteKernel(noise_level=0.11)"
+2025 Sakhir (high wear),SOFT,RBF + DotProduct + White,56,9,-26.815,0.573,True,rbf_length_scale (lower),9,8,0.257**2 * RBF(length_scale=5) + 0.179**2 * DotProduct(sigma_0=13.5) + WhiteKernel(noise_level=0.111)
+2025 Monza (low wear),HARD,RBF + White,237,16,-330.077,0.332,False,,16,0,0.427**2 * RBF(length_scale=13.5) + WhiteKernel(noise_level=0.915)
+2025 Monza (low wear),HARD,Matern(1.5) + White,237,16,-330.255,0.331,False,,16,0,"0.451**2 * Matern(length_scale=22.3, nu=1.5) + WhiteKernel(noise_level=0.915)"
+2025 Monza (low wear),HARD,RBF + DotProduct + White,237,16,-329.986,0.333,False,,16,2,0.382**2 * RBF(length_scale=13) + 0.00807**2 * DotProduct(sigma_0=0.102) + WhiteKernel(noise_level=0.914)
+2025 Monza (low wear),MEDIUM,RBF + White,231,12,-265.507,0.263,False,,12,0,1.92**2 * RBF(length_scale=31.2) + WhiteKernel(noise_level=0.547)
+2025 Monza (low wear),MEDIUM,Matern(1.5) + White,231,12,-266.03,0.263,False,,12,0,"2.33**2 * Matern(length_scale=67.7, nu=1.5) + WhiteKernel(noise_level=0.545)"
+2025 Monza (low wear),MEDIUM,RBF + DotProduct + White,231,12,-264.597,0.263,False,,12,1,0.95**2 * RBF(length_scale=25.1) + 0.0528**2 * DotProduct(sigma_0=0.0756) + WhiteKernel(noise_level=0.546)
+2026 Hungaroring,HARD,RBF + White,399,17,-322.56,0.541,False,,17,0,3.88**2 * RBF(length_scale=23.8) + WhiteKernel(noise_level=0.275)
+2026 Hungaroring,HARD,Matern(1.5) + White,399,17,-322.986,0.592,False,,17,0,"3.74**2 * Matern(length_scale=51.4, nu=1.5) + WhiteKernel(noise_level=0.272)"
+2026 Hungaroring,HARD,RBF + DotProduct + White,399,17,-321.156,0.533,False,,17,2,0.899**2 * RBF(length_scale=16.2) + 0.126**2 * DotProduct(sigma_0=15.7) + WhiteKernel(noise_level=0.276)
+2026 Hungaroring,MEDIUM,RBF + White,208,19,-200.018,0.657,False,,19,0,6.08**2 * RBF(length_scale=95.1) + WhiteKernel(noise_level=0.372)
+2026 Hungaroring,MEDIUM,Matern(1.5) + White,208,19,-198.949,0.614,False,,19,0,"2.68**2 * Matern(length_scale=47.4, nu=1.5) + WhiteKernel(noise_level=0.358)"
+2026 Hungaroring,MEDIUM,RBF + DotProduct + White,208,19,-196.518,0.576,True,rbf_length_scale (lower),19,19,0.185**2 * RBF(length_scale=5) + 0.102**2 * DotProduct(sigma_0=14) + WhiteKernel(noise_level=0.356)
+2026 Hungaroring,SOFT,RBF + White,145,10,-165.327,0.66,False,,10,0,1.32**2 * RBF(length_scale=10.7) + WhiteKernel(noise_level=0.51)
+2026 Hungaroring,SOFT,Matern(1.5) + White,145,10,-165.588,0.657,False,,10,0,"1.87**2 * Matern(length_scale=33.4, nu=1.5) + WhiteKernel(noise_level=0.513)"
+2026 Hungaroring,SOFT,RBF + DotProduct + White,145,10,-164.52,0.654,False,,10,1,0.296**2 * RBF(length_scale=6.48) + 0.0897**2 * DotProduct(sigma_0=15.6) + WhiteKernel(noise_level=0.511)
