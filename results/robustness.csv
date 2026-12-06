@@ -1,0 +1,63 @@
+check,role,hypothesis,term,outcome,sample,coefficient,se,ci_low,ci_high,p_value,n,races,unit,verdict
+main result,main,H1,any_rival,time_cost,analysed stops,0.46044539455715294,0.13979738754409932,0.1954775027138505,0.7378696801423499,0.002,1691,80,stops,holds
+main result,main,H1,any_rival,distance,analysed stops,0.3906122067805781,0.16734883525685296,0.047402345643600685,0.7149104876662482,0.028,1691,80,stops,holds
+main result,main,H2,hard minus easy,time_cost,analysed stops,0.10025598354952923,0.3709446848421526,-0.6069943082893038,0.8318987548859128,0.822,1691,80,stops,still not supported
+main result,main,H2,hard minus easy,distance,analysed stops,0.12219432487051901,0.478228259826105,-0.8578066756827554,1.037562016019297,0.811,1691,80,stops,still not supported
+main result,main,H3,mean,mean_d,headline,0.40789473684210525,0.23457143877729356,-0.06744675498909944,0.8646408839779005,0.084,380,59,duels,still not supported
+main result,main,H3,mean,mean_d,without either edge,0.20504731861198738,0.21403371853923905,-0.20176050582820768,0.6227879398914966,0.344,317,54,duels,still not supported
+1 without window-edge stops,check,H1,any_rival,time_cost,analysed stops,0.22949278360180966,0.09743268655872594,0.04272689252964349,0.42099306273607134,0.017,1388,75,stops,holds
+1 without window-edge stops,check,H1,any_rival,distance,analysed stops,0.2366942891672223,0.16839543657458536,-0.10262323440573388,0.5584401542083627,0.166,1388,75,stops,weaker
+1 without window-edge stops,check,H2,hard minus easy,time_cost,analysed stops,-0.1591941792986411,0.22210662799001138,-0.6241909692500012,0.2777652511127938,0.437,1388,75,stops,still not supported
+1 without window-edge stops,check,H2,hard minus easy,distance,analysed stops,-0.2829579992299881,0.4307036883820854,-1.1376098688725285,0.5555203124009686,0.503,1388,75,stops,still not supported
+2 all-green stops only,check,H1,any_rival,time_cost,analysed stops,0.7773342787037762,0.21590548777272298,0.30721720548534914,1.1624492591712419,0.0004997501249375312,892,52,stops,holds
+2 all-green stops only,check,H1,any_rival,distance,analysed stops,0.6845108695247122,0.22849458773727485,0.2183773539647047,1.105932274290122,0.004,892,52,stops,holds
+2 all-green stops only,check,H2,hard minus easy,time_cost,analysed stops,0.9568286700360791,0.4098007939946598,0.06584126083258224,1.649827260128568,0.037,892,52,stops,would be supported
+2 all-green stops only,check,H2,hard minus easy,distance,analysed stops,0.6130885011017776,0.4731889144687546,-0.3305786765683864,1.480929902857086,0.229,892,52,stops,still not supported
+3 without the rain-but-slick races,check,H1,any_rival,time_cost,analysed stops,0.40648071005373543,0.13278699181813264,0.13999820704567748,0.6551715866872136,0.002,1579,76,stops,holds
+3 without the rain-but-slick races,check,H1,any_rival,distance,analysed stops,0.38411706422046166,0.16428068470844906,0.06662053003399823,0.7024586047326182,0.022,1579,76,stops,holds
+3 without the rain-but-slick races,check,H2,hard minus easy,time_cost,analysed stops,0.2845013592926927,0.3596830570422665,-0.4563600605552287,0.9461147021811575,0.442,1579,76,stops,still not supported
+3 without the rain-but-slick races,check,H2,hard minus easy,distance,analysed stops,0.427922492323274,0.44293966304092863,-0.47307524314108096,1.260812706269852,0.346,1579,76,stops,still not supported
+4 without Monza 2023 and Miami 2025,check,H1,any_rival,time_cost,analysed stops,0.45636479448225836,0.14151005799527372,0.17711454453650788,0.7336053966961438,0.002,1665,78,stops,holds
+4 without Monza 2023 and Miami 2025,check,H1,any_rival,distance,analysed stops,0.392671343724194,0.1692704981800497,0.04850192036155241,0.7161520603308366,0.028,1665,78,stops,holds
+4 without Monza 2023 and Miami 2025,check,H2,hard minus easy,time_cost,analysed stops,0.10384482807098254,0.37603389297216994,-0.6495871810275228,0.835674677526812,0.803,1665,78,stops,still not supported
+4 without Monza 2023 and Miami 2025,check,H2,hard minus easy,distance,analysed stops,0.12673655060084182,0.48618312834116867,-0.8293577992800226,1.1040202192314637,0.772,1665,78,stops,still not supported
+9 repair rule 10 s,check,H1,any_rival,time_cost,analysed stops,0.4678309287303992,0.14499398096522892,0.19365957552658544,0.7510253863430698,0.002,1654,80,stops,holds
+9 repair rule 10 s,check,H1,any_rival,distance,analysed stops,0.37741101103069613,0.17343551836239796,0.030595643045743016,0.712290829222673,0.038,1654,80,stops,holds
+9 repair rule 10 s,check,H2,hard minus easy,time_cost,analysed stops,0.12135126569719804,0.3711681447097566,-0.5883101246723696,0.8595089707549175,0.77,1654,80,stops,still not supported
+9 repair rule 10 s,check,H2,hard minus easy,distance,analysed stops,0.17561104999690094,0.47734136840759284,-0.7846413869247,1.0898982276068907,0.716,1654,80,stops,still not supported
+3 without the rain-but-slick races,check,H3,mean,mean_d,headline,0.3942857142857143,0.25482999090382025,-0.11007585411213666,0.8867290903312639,0.133,350,56,duels,still not supported
+3 without the rain-but-slick races,check,H3,mean,mean_d,without either edge,0.22491349480968859,0.23174654735287373,-0.2087653191150724,0.6729839273235497,0.348,289,51,duels,still not supported
+4 without Monza 2023 and Miami 2025,check,H3,mean,mean_d,headline,0.32432432432432434,0.22961341133970928,-0.12258875473058208,0.7733702394826869,0.159,370,58,duels,still not supported
+4 without Monza 2023 and Miami 2025,check,H3,mean,mean_d,without either edge,0.13915857605177995,0.20624225971822224,-0.25810257874203063,0.5394369382774834,0.516,309,53,duels,still not supported
+9 repair rule 10 s,check,H3,mean,mean_d,headline,0.42318059299191374,0.23936783117411914,-0.05280753968253968,0.8892575930088124,0.081,371,58,duels,still not supported
+9 repair rule 10 s,check,H3,mean,mean_d,without either edge,0.2090032154340836,0.2173834254367264,-0.2013421602359302,0.6387349799732971,0.332,311,54,duels,still not supported
+"5 benchmark, all-green free-air stops, 2023",descriptive,benchmark,mean,laps_late,all-green free-air stops,0.1192660550458715,0.5946970456074917,-1.0463401543448123,1.2848722644365553,,109,13,stops,
+"5 benchmark, all-green free-air stops, 2024",descriptive,benchmark,mean,laps_late,all-green free-air stops,-0.21,0.4066616705391771,-1.0070568742567871,0.5870568742567872,,100,15,stops,
+"5 benchmark, all-green free-air stops, 2025",descriptive,benchmark,mean,laps_late,all-green free-air stops,0.7333333333333333,1.1047200811697917,-1.4319180257594581,2.898584692426125,,60,14,stops,
+"5 benchmark, all-green free-air stops, 2026",descriptive,benchmark,mean,laps_late,all-green free-air stops,-0.8888888888888888,0.7963321840893739,-2.449699969704062,0.6719221919262839,,18,5,stops,
+"5 benchmark, all-green free-air stops, all",descriptive,benchmark,mean,laps_late,all-green free-air stops,0.0696864111498257,0.3554188051435331,-0.6269344469314991,0.7663072692311504,,287,47,stops,
+6 near-ties: rank of the real lap,check,H3,mean,rank_difference,headline,0.05279236691286553,0.01694159430174067,0.017982069144968523,0.0854096402448873,0.0004997501249375312,380,59,duels,would be supported
+6 near-ties: rank of the real lap,check,H3,mean,rank_difference,without either edge,0.040381100239266485,0.018229573896255714,0.00415962549327624,0.07552963277866502,0.028,317,54,duels,would be supported
+7 traffic threshold 1.5 s,check,H1,any_rival,time_cost,analysed stops,0.41036076243719644,0.14057209778589574,0.1449763769527741,0.6949175733927297,0.004,1697,80,stops,holds
+7 traffic threshold 1.5 s,check,H1,any_rival,distance,analysed stops,0.22571517003515187,0.17607195689565464,-0.13712907938300348,0.565493827117078,0.204,1697,80,stops,weaker
+7 traffic threshold 1.5 s,check,H2,hard minus easy,time_cost,analysed stops,0.15987716355484,0.37184096877905665,-0.5641664853158215,0.9101968203571164,0.689,1697,80,stops,still not supported
+7 traffic threshold 1.5 s,check,H2,hard minus easy,distance,analysed stops,0.061882203784428894,0.4858495905624309,-0.9253008347436594,1.01031790633722,0.895,1697,80,stops,still not supported
+8 minimum length scale 10 laps,check,H1,any_rival,time_cost,analysed stops,0.46947788744950025,0.1380460608569731,0.20754672219207718,0.7429714484844884,0.001,1691,80,stops,holds
+8 minimum length scale 10 laps,check,H1,any_rival,distance,analysed stops,0.3011880911274989,0.16603518423077623,-0.03365663705568891,0.6218260375776632,0.076,1691,80,stops,weaker
+8 minimum length scale 10 laps,check,H2,hard minus easy,time_cost,analysed stops,0.1484907786147941,0.37089305847499077,-0.5721168283883084,0.8827187700972895,0.724,1691,80,stops,still not supported
+8 minimum length scale 10 laps,check,H2,hard minus easy,distance,analysed stops,-0.02602198246818347,0.4658388211659052,-0.9571549631814122,0.8635846611263357,0.935,1691,80,stops,still not supported
+"11 best fixed lap, no offset, main headline duels",reference,H3,mean,mean_d,headline,0.6578947368421053,0.2243208825280568,0.20774751205499126,1.0994441923774954,0.004,380,59,duels,still not supported
+"11 best fixed lap, no offset, main headline duels",reference,H3,mean,mean_d,without either edge,0.35185185185185186,0.20203689046841,-0.05250420892703158,0.7581810311658327,0.091,324,55,duels,still not supported
+"11 best fixed lap with pace offset, main headline duels",check,H3,mean,mean_d,headline,0.6710526315789473,0.22604843755915163,0.21738234591495462,1.105737710121375,0.003,380,59,duels,still not supported
+"11 best fixed lap with pace offset, main headline duels",check,H3,mean,mean_d,without either edge,0.3669724770642202,0.19902759244290352,-0.027514821633673397,0.7408832724871833,0.067,327,54,duels,still not supported
+circuit and season dummies,done in 06a,H1,any_rival,time_cost,analysed stops,0.5546982513570788,0.1529244676891386,0.2480443510481264,0.8414509766432736,0.001,1691,80,stops,holds
+circuit and season dummies,done in 06a,H1,any_rival,distance,analysed stops,0.4462299833427,0.1733466047835513,0.0923449924903473,0.7722237868184827,0.018,1691,80,stops,holds
+circuit and season dummies,done in 06a,H2,hard minus easy,time_cost,analysed stops,0.8653597259597433,0.4917268445191292,-0.3224980359328597,1.5937462533965705,0.221,1691,80,stops,still not supported
+circuit and season dummies,done in 06a,H2,hard minus easy,distance,analysed stops,0.5512183132422873,0.4692887152658205,-0.5325278523479285,1.3016960337501655,0.394,1691,80,stops,still not supported
+continuous difficulty,done in 06a,H2,any_rival_x_difficulty,time_cost,analysed stops,-0.0489294821224972,0.1420015462255523,-0.3439366919858462,0.242461642099519,0.734,1691,80,stops,still not supported
+continuous difficulty,done in 06a,H2,any_rival_x_difficulty,distance,analysed stops,0.0770877375149309,0.2057054954087876,-0.4119939074483599,0.367858089553623,0.734,1691,80,stops,still not supported
+continuous difficulty all seasons without Monte Carlo,done in 06a,H2,any_rival_x_difficulty,time_cost,analysed stops,0.0098407659839775,0.2323714059291191,-0.4197767179767953,0.4909589514833951,0.996,1648,77,stops,still not supported
+continuous difficulty all seasons without Monte Carlo,done in 06a,H2,any_rival_x_difficulty,distance,analysed stops,-0.0962260302532753,0.2821788477561865,-0.6150524441255075,0.4699281106194891,0.745,1648,77,stops,still not supported
+"best fixed lap, own sample",done in 06b,H3,mean,mean_d,headline,0.6979166666666666,0.2233241259976225,0.2778511554381513,1.135553085118688,0.003,384,56,duels,not judged: one sample only
+uncalibrated pass setting,done in 06b,H3,mean,mean_d,headline,0.6585365853658537,0.2416095130712079,0.195354784260916,1.1371558597863696,0.002,328,58,duels,would be supported
+uncalibrated pass setting,done in 06b,H3,mean,mean_d,without either edge,0.5228070175438596,0.2091605241811391,0.1124664141302911,0.9322916082150272,0.007,285,54,duels,would be supported

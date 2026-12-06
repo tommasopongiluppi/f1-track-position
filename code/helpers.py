@@ -111,6 +111,33 @@ TIE_TOLERANCE = 1e-9
 # by less than this in the chance of being ahead.
 MIN_SPREAD = 0.05
 
+# Pit loss (02b). A race with fewer usable stops than this takes the median of its circuit.
+MIN_STOPS_FOR_PIT_LOSS = 3
+# A stop whose pit-lane time is more than this many seconds above the median
+# pit-lane time of its race (a slow stop or a served penalty) is left out of
+# the pit loss estimate.
+SLOW_STOP_LANE_TIME = 5
+# The same for the six 2023 races without pit data, measured on the lap-based
+# pit loss against the median pit loss of the race.
+SLOW_STOP_PIT_LOSS = 8
+
+# Time-optimal pit lap (03b). The stop is moved to at most this many laps before and
+# after the actual in-lap.
+WINDOW = 10
+# Neither of the two stints may become shorter than this many laps.
+MIN_STINT = 5
+# A moved stint may go at most this many laps beyond the oldest tyre age observed
+# for its compound in that race: further out the curve is an extrapolation.
+MAX_EXTRAPOLATION = 5
+
+# Tests (stage 6). The compound pair every other pair is compared with (the most
+# frequent one), and the tier the tier interactions are compared with.
+REFERENCE_PAIR = "medium_to_hard"
+REFERENCE_TIER = "medium"
+# The two samples of the H3 test that decide together.
+HEADLINE = "headline"
+NO_EDGE = "without either edge"
+
 
 def load_races():
     """Return the race index saved by stage 1 (one row per race)."""
@@ -180,6 +207,35 @@ def add_neighbour_lap_flags(laps):
     return laps
 
 
+def slow_stops(pit_stops, with_loss, has_pit_data, lane_limit, loss_limit):
+    """Return which stops are slow by pit-lane time and which by pit loss (two yes/no columns)."""
+    # Both are measured against the median over the stops with a pit loss in the same race.
+    medians = pit_stops[with_loss].groupby("session_key")[["lane_duration", "pit_loss"]].median()
+    lane_median = pit_stops["session_key"].map(medians["lane_duration"])
+    loss_median = pit_stops["session_key"].map(medians["pit_loss"])
+    slow_lane = pit_stops["lane_duration"] - lane_median > lane_limit
+    slow_loss = pit_stops["pit_loss"] - loss_median > loss_limit
+    # The pit loss is only used in the races without pit data.
+    return with_loss & has_pit_data & slow_lane, with_loss & ~has_pit_data & slow_loss
+
+
+def pit_loss_by_race(usable, race_names, min_stops):
+    """Return the pit loss of every race: the median of its usable stops, or of its circuit."""
+    per_race = usable.groupby("session_key").agg(
+        pit_loss_stops=("pit_loss", "size"), own_pit_loss=("pit_loss", "median"),
+        pit_lane_time=("lane_duration", "median"))
+    circuit_pit_loss = usable[~usable["wet_race"]].groupby("circuit")["pit_loss"].median()
+
+    race_pit_loss = race_names.merge(per_race, on="session_key", how="left")
+    race_pit_loss["pit_loss_stops"] = race_pit_loss["pit_loss_stops"].fillna(0).astype(int)
+    # A race with fewer usable stops than min_stops takes the median of its circuit.
+    enough_stops = race_pit_loss["pit_loss_stops"] >= min_stops
+    circuit_median = race_pit_loss["circuit"].map(circuit_pit_loss)
+    race_pit_loss["pit_loss"] = race_pit_loss["own_pit_loss"].where(enough_stops, circuit_median)
+    race_pit_loss["pit_loss_source"] = np.where(enough_stops, "race", "circuit")
+    return race_pit_loss
+
+
 def select_usable_laps(laps):
     """Return the laps the pace model may use: clean, not in traffic, from a dry race."""
     return laps[laps["clean_lap"] & ~laps["in_traffic"] & ~laps["wet_race"]].copy()
@@ -202,9 +258,9 @@ def compound_table(usable):
     return cells
 
 
-def tyre_kernel():
+def tyre_kernel(min_length_scale=MIN_LENGTH_SCALE):
     """Return the kernel of the tyre curve: smooth part + linear wear trend + lap-to-lap noise."""
-    smooth = ConstantKernel(1.0, (1e-3, 1e3)) * RBF(10.0, (MIN_LENGTH_SCALE, 200.0))
+    smooth = ConstantKernel(1.0, (1e-3, 1e3)) * RBF(10.0, (min_length_scale, 200.0))
     # The linear part continues the wear trend beyond the oldest tyre seen,
     # where the smooth part alone would bend back towards the average.
     trend = ConstantKernel(0.01, (1e-6, 1e2)) * DotProduct(1.0, (1e-2, 1e2))
@@ -251,6 +307,14 @@ def fit_baseline_and_lap_effect(race_laps, fixed_lap_effect=None):
         "laps": len(lap_time),
         "full_rank": rank == design.shape[1],
     }
+
+
+def pooled_lap_effect(lap_effects):
+    """Return each race's lap-number effect; an imprecise race takes its season's median."""
+    pooled = lap_effects["lap_effect_se"] > MAX_LAP_EFFECT_SE
+    precise = lap_effects[~pooled]
+    season_median = precise.groupby("year")["lap_effect_own"].median()
+    return lap_effects["lap_effect_own"].where(~pooled, lap_effects["year"].map(season_median))
 
 
 def tyre_residual(race_laps, baseline, lap_effect):
@@ -343,6 +407,71 @@ def plot_curve(ax, curve, compound_laps, compound, grid):
     ax.fill_between(grid, mean - 1.96 * sd, mean + 1.96 * sd, color=colour, alpha=0.2)
     # The dotted line marks the oldest tyre observed: to its right the curve is an extrapolation.
     ax.axvline(compound_laps["tyre_age"].max(), color=colour, linestyle=":", linewidth=0.9)
+
+
+def tyre_age_grid(race_distance, oldest_tyre, oldest_run):
+    """Return the tyre ages a curve is worked out for: as far as any moved stint can reach."""
+    last_age = int(max(race_distance, oldest_tyre + MAX_EXTRAPOLATION, oldest_run))
+    return np.arange(0, last_age + 1)
+
+
+def describe_stints(stop, car_laps):
+    """Return the first and last lap, the starting ages and the neutralised laps of two stints."""
+    stint = car_laps.loc[car_laps["lap_number"] == stop.in_lap, "stint_number"].iloc[0]
+    before = car_laps[car_laps["stint_number"] == stint]
+    after = car_laps[car_laps["stint_number"] == stint + 1]
+    both = pd.concat([before, after])
+    neutralised = both["track_status"].isin(["safety_car", "vsc", "red"])
+    return {"stint_first_lap": int(before["lap_number"].min()),
+            "stint_last_lap": int(after["lap_number"].max()),
+            "age_first_lap": int(before["tyre_age"].min()),
+            "age_out_lap": int(stop.tyre_age_after),
+            "neutralised_laps": int(neutralised.sum()),
+            "laps_in_table": len(both)}
+
+
+def candidate_lap_times(stop, cumulative, oldest_tyre):
+    """Return the candidate pit laps of a stop and the time of each, or why the stop is skipped."""
+    # cumulative[(race, compound)][row, k] is the sum of a tyre curve over ages 0 to k - 1
+    # (one row per curve: the mean curve first, then any draws).
+    before = (stop.session_key, stop.compound_before)
+    after = (stop.session_key, stop.compound_after)
+    if before not in cumulative:
+        return {"skip_reason": "no curve for the compound before the stop"}
+    if after not in cumulative:
+        return {"skip_reason": "no curve for the compound after the stop"}
+    previous_stop = stop.stint_first_lap - 1
+    last_lap = stop.stint_last_lap
+    actual = stop.in_lap
+    if actual - previous_stop < MIN_STINT or last_lap - actual < MIN_STINT:
+        return {"skip_reason": f"stint shorter than {MIN_STINT} laps"}
+
+    # The longest each stint may be so that its last lap is at most
+    # MAX_EXTRAPOLATION beyond the oldest observed tyre.
+    longest_before = oldest_tyre[before] + MAX_EXTRAPOLATION - stop.age_first_lap + 1
+    longest_after = oldest_tyre[after] + MAX_EXTRAPOLATION - stop.age_out_lap + 1
+    first = max(actual - WINDOW, previous_stop + MIN_STINT, last_lap - longest_after)
+    last = min(actual + WINDOW, last_lap - MIN_STINT, previous_stop + longest_before)
+    if not first <= actual <= last:
+        return {"skip_reason": "actual stint beyond the extrapolation limit"}
+
+    candidates = np.arange(first, last + 1)
+    # One row per curve and one column per candidate lap.
+    sum_before = (cumulative[before][:, stop.age_first_lap + candidates - previous_stop]
+                  - cumulative[before][:, [stop.age_first_lap]])
+    sum_after = (cumulative[after][:, stop.age_out_lap + last_lap - candidates]
+                 - cumulative[after][:, [stop.age_out_lap]])
+    return {"skip_reason": "", "first": first, "last": last, "candidates": candidates,
+            "totals": sum_before + sum_after}
+
+
+def closest_lowest_lap(candidates, totals, actual):
+    """Return, for every row of totals, the lap with the lowest total and that total."""
+    lowest = totals.min(axis=1, keepdims=True)
+    # Among the laps with the lowest total, the one closest to the actual lap
+    # (argmin takes the first, so the earlier lap when two are equally close).
+    distance = np.where(totals == lowest, np.abs(candidates - actual), np.inf)
+    return candidates[distance.argmin(axis=1)], lowest[:, 0]
 
 
 def car_on_lap(laps, lap_facts, role):
@@ -757,6 +886,120 @@ def find_duel(table, year, circuit, driver, in_lap):
     found = table[same_race & same_stop]
     assert len(found) == 1
     return next(found.itertuples())
+
+
+def model_stops(decisions, tiers):
+    """Return the analysed stops with the columns of the H1 and H2 models, and the controls."""
+    analysed = decisions["skip_reason"] == ""
+    # Sorted by race: the permutation test needs the stops of a race next to each other.
+    stops = decisions[analysed].sort_values(STOP).reset_index(drop=True)
+    stops = stops.merge(tiers[["circuit", "tier", "effect"]], on="circuit", how="left",
+                        validate="many_to_one")
+    stops["laps_late"] = stops["laps_late"].astype(float)
+    stops["distance"] = stops["laps_late"].abs()
+    stops["any_rival"] = stops["rival_close"].astype(float)
+    for tier in TIERS:
+        if tier != REFERENCE_TIER:
+            stops[f"any_rival_x_{tier}"] = stops["any_rival"] * (stops["tier"] == tier)
+    # The controls: neutralised laps, cars near the rejoin point, and the compound
+    # pair before and after the stop as dummies against the reference pair.
+    stops["rejoin_traffic"] = stops["rejoin_traffic"].astype(float)
+    stops["neutralised_laps"] = stops["neutralised_laps"].astype(float)
+    pair = stops["compound_before"].str.lower() + "_to_" + stops["compound_after"].str.lower()
+    stops["pair"] = pair
+    pair_dummies = pd.get_dummies(stops["pair"], prefix="pair", dtype=float)
+    pair_dummies = pair_dummies.drop(columns=f"pair_{REFERENCE_PAIR}")
+    stops = pd.concat([stops, pair_dummies], axis=1)
+    controls = ["neutralised_laps", "rejoin_traffic"] + list(pair_dummies.columns)
+    return stops, controls
+
+
+def model_design(part, terms, controls, outcomes, fixed="race"):
+    """Return the names of the reported columns, the model matrix and the outcomes of a sample."""
+    # A term or control that is zero for every stop of the sample is left out.
+    columns = [column for column in terms + controls if (part[column] != 0).any()]
+    x = part[columns]
+    y = part[outcomes]
+    if fixed == "race":
+        x_within = demean_within_races(x, part["session_key"]).to_numpy()
+        y_within = demean_within_races(y, part["session_key"]).to_numpy()
+        return columns, x_within, y_within
+    # One dummy per circuit (together they are the constant) and one per season after the first.
+    circuit_dummies = pd.get_dummies(part["circuit"], dtype=float)
+    season_dummies = pd.get_dummies(part["year"], dtype=float).iloc[:, 1:]
+    dummies = pd.concat([circuit_dummies, season_dummies], axis=1)
+    return columns, np.hstack([x.to_numpy(), dummies.to_numpy()]), y.to_numpy()
+
+
+def fit_coefficients(part, terms, controls, outcomes, n_resamples, fixed="race",
+                     combinations=None):
+    """Return the names, the estimates and the resampled estimates of the terms and combinations."""
+    combinations = combinations or {}
+    columns, x, y = model_design(part, terms, controls, outcomes, fixed)
+    n_terms = len(columns)
+    # Rows: the reported terms (the circuit and season dummies of the check are not reported).
+    # Columns: the outcomes.
+    estimate = fit_linear(x, y)[:n_terms]
+    drawn_races = draw_races(part["session_key"], n_resamples)
+    draws = np.array([fit_linear(x[drawn], y[drawn])[:n_terms] for drawn in drawn_races])
+    if combinations:
+        weights = np.array([[combination.get(column, 0.0) for column in columns]
+                            for combination in combinations.values()])
+        estimate = np.vstack([estimate, weights @ estimate])
+        draws = np.concatenate([draws, weights @ draws], axis=1)
+    return columns + list(combinations), estimate, draws
+
+
+def load_position_decisions():
+    """Return the duels of 05b with the search window of 05a, sorted by race."""
+    decisions = pd.read_parquet(RESULTS / "position_decisions.parquet")
+    windows = pd.read_parquet(DATA_PROCESSED / "duels.parquet",
+                              columns=STOP + ["window_first_lap", "window_last_lap"])
+    # Sorted by race: shuffles within races need the duels of a race next to each other.
+    return decisions.merge(windows, on=STOP, validate="one_to_one").sort_values(STOP)
+
+
+def add_sample_flags(table):
+    """Add the yes/no columns behind the samples of the H3 test to a duel table."""
+    first = table["first_candidate_lap"]
+    last = table["last_candidate_lap"]
+    table["differ"] = table["x"] != 0
+    table["same_set"] = (first == table["window_first_lap"]) & (last == table["window_last_lap"])
+    time_optimal = table["optimal_lap"]
+    table["time_edge"] = ((time_optimal <= first) | (time_optimal >= last)).astype(bool)
+    table["position_edge"] = (table["position_lap"] == first) | (table["position_lap"] == last)
+    return table
+
+
+def duel_table(decisions, setting, lap="position_optimal_lap"):
+    """Return the duels where the pit lap matters with one pass setting, with laps and distances."""
+    solved = decisions[decisions["not_solved_reason"] == ""]
+    table = solved[~solved[f"lap_hardly_matters_{setting}"].astype(bool)].reset_index(drop=True)
+    table["position_lap"] = table[f"{lap}_{setting}"].astype(float)
+    table["y"] = (table["in_lap"] - table["optimal_lap"]).astype(float)
+    table["x"] = table["position_lap"] - table["optimal_lap"].astype(float)
+    table["distance_time"] = table["y"].abs()
+    table["distance_position"] = (table["in_lap"] - table["position_lap"]).abs()
+    table["d"] = table["distance_time"] - table["distance_position"]
+    # The chance of being ahead: real lap against the time-optimal and the best fixed lap.
+    real = table[f"chance_real_lap_{setting}"]
+    best = table[f"chance_best_fixed_lap_{setting}"]
+    table["real_minus_time"] = real - table[f"chance_time_optimal_lap_{setting}"]
+    table["real_minus_fixed"] = real - best
+    table["possible_gain"] = best - table[f"chance_time_optimal_lap_{setting}"]
+    return add_sample_flags(table)
+
+
+def samples_of(table):
+    """Return the headline sample of the H3 test and its checks as yes/no columns."""
+    base = table["all_green"] & table["differ"] & table["same_set"]
+    return {HEADLINE: base,
+            NO_EDGE: base & ~table["time_edge"] & ~table["position_edge"],
+            "without time-optimal edge": base & ~table["time_edge"],
+            "without retirements": base & ~table["retirement"],
+            "with shortened duels": table["all_green"] & table["differ"],
+            "all, laps differ": table["differ"],
+            "all, lap matters": pd.Series(True, index=table.index)}
 
 
 def demean_within_races(values, race):

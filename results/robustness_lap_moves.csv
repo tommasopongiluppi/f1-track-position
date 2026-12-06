@@ -1,0 +1,9 @@
+check,move_laps,stops,old_lap_not_a_candidate,median_time_difference_s
+7 traffic threshold 1.5 s,1,374,0,0.02893551581405518
+7 traffic threshold 1.5 s,2 to 3,154,0,0.19757327764246213
+7 traffic threshold 1.5 s,4 to 9,38,0,0.605273638417124
+7 traffic threshold 1.5 s,10 or more,21,0,1.578767418040023
+8 minimum length scale 10 laps,1,179,0,0.026976971888005075
+8 minimum length scale 10 laps,2 to 3,51,0,0.06269558401250386
+8 minimum length scale 10 laps,4 to 9,16,0,0.5040249384359736
+8 minimum length scale 10 laps,10 or more,5,0,0.0

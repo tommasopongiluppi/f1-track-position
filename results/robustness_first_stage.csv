@@ -1,0 +1,31 @@
+check,quantity,value,detail
+7 traffic threshold 1.5 s,usable laps of the tyre model,49605.0,
+7 traffic threshold 1.5 s,analysed stops,1697.0,
+7 traffic threshold 1.5 s,stops that enter the analysis,6.0,
+7 traffic threshold 1.5 s,stops that leave the analysis,0.0,
+7 traffic threshold 1.5 s,stops whose time-optimal lap moves,587.0,
+7 traffic threshold 1.5 s,mean move of the time-optimal lap (laps),0.7173270254287404,
+7 traffic threshold 1.5 s,largest move of the time-optimal lap (laps),20.0,
+8 minimum length scale 10 laps,usable laps of the tyre model,42114.0,
+8 minimum length scale 10 laps,analysed stops,1691.0,
+8 minimum length scale 10 laps,stops that enter the analysis,0.0,
+8 minimum length scale 10 laps,stops that leave the analysis,0.0,
+8 minimum length scale 10 laps,stops whose time-optimal lap moves,251.0,
+8 minimum length scale 10 laps,mean move of the time-optimal lap (laps),0.2566528681253696,
+8 minimum length scale 10 laps,largest move of the time-optimal lap (laps),12.0,
+11 pace offset,headline duels whose best fixed lap changes,222.0,
+9 slow-stop rule of the pit loss 10 s,"stops in the pit loss estimate, main",1961.0,
+9 slow-stop rule of the pit loss 10 s,"stops in the pit loss estimate, check",2021.0,
+9 slow-stop rule of the pit loss 10 s,races whose pit loss changes,39.0,
+9 slow-stop rule of the pit loss 10 s,median change among them (s),0.09499999999998465,
+9 slow-stop rule of the pit loss 10 s,largest change (s),0.5150000000000006,
+9 slow-stop rule of the pit loss 10 s,stops that change between strategy stop and slow stop,0.0,
+10 wet race only above 5% of laps on wet tyres,wet races that become dry,3.0,"2025 Spa-Francorchamps, 2026 Kuala Lumpur, 2026 Montreal"
+10 wet race only above 5% of laps on wet tyres,stops excluded only because the race is wet,95.0,
+10 wet race only above 5% of laps on wet tyres,"of these races, without an overtaking tier",1.0,Kuala Lumpur
+10 wet race only above 10% of laps on wet tyres,wet races that become dry,3.0,"2025 Spa-Francorchamps, 2026 Kuala Lumpur, 2026 Montreal"
+10 wet race only above 10% of laps on wet tyres,stops excluded only because the race is wet,95.0,
+10 wet race only above 10% of laps on wet tyres,"of these races, without an overtaking tier",1.0,Kuala Lumpur
+10 wet race only above 25% of laps on wet tyres,wet races that become dry,5.0,"2023 Zandvoort, 2024 Silverstone, 2025 Spa-Francorchamps, 2026 Kuala Lumpur, 2026 Montreal"
+10 wet race only above 25% of laps on wet tyres,stops excluded only because the race is wet,211.0,
+10 wet race only above 25% of laps on wet tyres,"of these races, without an overtaking tier",1.0,Kuala Lumpur
