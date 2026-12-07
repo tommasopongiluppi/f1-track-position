@@ -1,4 +1,6 @@
-# f1-track-position
+# What is track position worth? Formula 1 pit strategy, 2023 to 2026
+
+Tommaso Pongiluppi · Advanced Data Analytics, HEC Lausanne, autumn 2026
 
 ## What the project does
 
@@ -31,6 +33,8 @@ Run every stage from the repository root with the virtual environment active. St
 | 5 | `05a_simulator`, `05b_dynamic_programming`, `05c_q_learning` | about 23 minutes | validates the duel simulator and finds the position-optimal lap of every duel |
 | 6 | `06a_tests_h1_h2`, `06b_test_h3`, `06c_robustness` | about 23 minutes | tests H1, H2 and H3 and runs the robustness checks |
 | 7 | `07_figures` | 15 seconds | draws the figures and writes the tables of the paper |
+
+Stages 2 to 7 take about 70 minutes together. To run a notebook without opening Jupyter: `jupyter nbconvert --to notebook --execute --inplace code/<name>.ipynb`
 
 The download can be stopped and started again at any time: tables that are already saved are skipped. OpenF1 refuses free requests while an F1 session is live (from 30 minutes before a session to 30 minutes after it); the script then stops with a message and can be run again after the session.
 

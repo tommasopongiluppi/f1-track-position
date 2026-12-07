@@ -4,7 +4,7 @@ Written by `code/07_figures.ipynb`; one entry per figure of the paper.
 
 ## Figure 1: `fig1_tradeoff`
 
-The trade-off in one duel (2025 Yas Marina Circuit, BEA, rival car 55 behind, easy tier). Over the candidate pit laps: (a) predicted race time above the best lap, from the tyre model; (b) chance of ending the duel ahead of the rival when the stop is fixed on that lap, from the dynamic programme (calibrated pass chance). Vertical lines: the real pit lap (lap 14), the time-optimal lap (lap 20) and the position-optimal lap (lap 17), which is the lap on which the optimal policy stops most often. The duel was chosen by a rule that does not look at the real lap: among the 289 H3 headline duels with neither lap at the edge of the search window and not in a dry race with rain, the one whose gap between the position-optimal and the time-optimal lap and whose spread of the chance are closest to their medians (absolute lap gap; medians and standard deviations over the eligible duels; distances scaled by the standard deviation). The real lap is shown for illustration only; whether real laps follow either benchmark is tested separately.
+The trade-off in one duel: Oliver Bearman (Haas F1 Team) against Carlos Sainz (Williams), the car directly behind, at the 2025 Yas Marina Circuit race (easy tier). Over the candidate pit laps: (a) predicted race time above the best lap, from the tyre model; (b) chance of ending the duel ahead of the rival when the stop is fixed on that lap, from the dynamic programme (calibrated pass chance). Vertical lines: the real pit lap (lap 14), the time-optimal lap (lap 20) and the position-optimal lap (lap 17), which is the lap on which the optimal policy stops most often. The duel was chosen by a rule that does not look at the real lap: among the 289 H3 headline duels with neither lap at the edge of the search window and not in one of the four dry races with rain records, the one whose gap between the position-optimal and the time-optimal lap and whose spread of the chance are closest to their medians (absolute lap gap; medians and standard deviations over the eligible duels; distances scaled by the standard deviation). The real lap is shown for illustration only; whether real laps follow either benchmark is tested separately.
 
 ## Figure 2: `fig2_tyre_model`
 
@@ -16,7 +16,7 @@ The chance of a pass in one lap, by overtaking difficulty tier. (a) Fit of the l
 
 ## Figure 4: `fig4_q_learning`
 
-Tabular Q-learning recovers the dynamic programming optimum. Each line is one of 30 duels: the optimal chance of ending ahead of the rival minus the chance of the greedy policy of the Q-table, worked out exactly on the gap grid, after a growing number of simulated duels (up to 500,000). The dashed line is the margin of 0.01; values below 0.0001 are drawn at 0.0001.
+Tabular Q-learning recovers the dynamic programming optimum. Each thin grey line is one of 30 duels: the optimal chance of ending ahead of the rival minus the chance of the greedy policy of the Q-table, worked out exactly on the gap grid, after a growing number of simulated duels (up to 500,000). The bold lines are the median and the largest of these differences across the 30 duels; after 500,000 simulated duels the largest is 0.0048. The dashed line is the margin of 0.01; values below 0.0001 are drawn at 0.0001.
 
 ## Figure 5: `fig5_h1_h2`
 
