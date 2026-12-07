@@ -1,0 +1,153 @@
+name,value,unit,source,selection
+"Grand Prix races, 2023 to 2026, n",91,count,data/processed/races.parquet,all rows
+"Grand Prix races, 2023 to 2026, races",91,races,data/processed/races.parquet,all rows
+"Dry races, n",80,count,data/processed/races.parquet,wet_race false
+"Dry races, races",80,races,data/processed/races.parquet,wet_race false
+"Laps, n",101930,count,data/processed/laps.parquet,all rows
+"Laps, races",91,races,data/processed/laps.parquet,all rows
+"Laps used by the tyre model, n",42114,count,data/processed/laps.parquet,"clean_lap, not in_traffic, not wet_race"
+"Laps used by the tyre model, races",80,races,data/processed/laps.parquet,"clean_lap, not in_traffic, not wet_race"
+"Pit stops, n",3418,count,data/processed/pit_stops.parquet,all rows
+"Pit stops, races",91,races,data/processed/pit_stops.parquet,all rows
+"Strategy stops, n",1873,count,data/processed/pit_stops.parquet,strategy_stop
+"Strategy stops, races",80,races,data/processed/pit_stops.parquet,strategy_stop
+"Analysed stops (time-optimal lap found), n",1691,count,results/pit_decisions.parquet,skip_reason empty
+"Analysed stops (time-optimal lap found), races",80,races,results/pit_decisions.parquet,skip_reason empty
+"of which with a rival within 3 s, n",1121,count,results/pit_decisions.parquet,"skip_reason empty, rival_close"
+"of which with a rival within 3 s, races",80,races,results/pit_decisions.parquet,"skip_reason empty, rival_close"
+"Duels built, n",1083,count,results/position_decisions.parquet,all rows
+"Duels built, races",80,races,results/position_decisions.parquet,all rows
+"Duels solved, n",1078,count,results/position_decisions.parquet,not_solved_reason empty
+"Duels solved, races",80,races,results/position_decisions.parquet,not_solved_reason empty
+"Duels where the pit lap matters, n",623,count,results/position_decisions.parquet,"solved, lap_hardly_matters_calibrated false"
+"Duels where the pit lap matters, races",72,races,results/position_decisions.parquet,"solved, lap_hardly_matters_calibrated false"
+"H3 headline sample, n",380,count,results/position_decisions.parquet,sample headline (samples_of)
+"H3 headline sample, races",59,races,results/position_decisions.parquet,sample headline (samples_of)
+"H3 sample without either edge, n",317,count,results/position_decisions.parquet,sample without either edge (samples_of)
+"H3 sample without either edge, races",54,races,results/position_decisions.parquet,sample without either edge (samples_of)
+battle_laps_used,29108,laps,data/processed/battles.parquet,not_used_reason empty
+passes_used,2292,passes,data/processed/battles.parquet,"not_used_reason empty, passed"
+pace_needed_s_hard,1.300130542766014,s per lap,results/tier_difficulty.csv,tier hard
+pace_needed_s_ci_low_hard,1.0321498942316372,s per lap,results/tier_difficulty.csv,tier hard
+pace_needed_s_ci_high_hard,1.6302009320356632,s per lap,results/tier_difficulty.csv,tier hard
+pace_needed_s_medium,0.4996763148613101,s per lap,results/tier_difficulty.csv,tier medium
+pace_needed_s_ci_low_medium,0.3806359139560873,s per lap,results/tier_difficulty.csv,tier medium
+pace_needed_s_ci_high_medium,0.6043243656609459,s per lap,results/tier_difficulty.csv,tier medium
+pace_needed_s_easy,0.1381915330177371,s per lap,results/tier_difficulty.csv,tier easy
+pace_needed_s_ci_low_easy,0.0342718388493615,s per lap,results/tier_difficulty.csv,tier easy
+pace_needed_s_ci_high_easy,0.2556092124177945,s per lap,results/tier_difficulty.csv,tier easy
+"log_loss, overall pass rate",0.2756842257703308,log loss,results/model_comparison.csv,model overall pass rate
+"log_loss, tier logit",0.1718697630950166,log loss,results/model_comparison.csv,model tier logit
+"log_loss, boosting, searched",0.1658784043366807,log loss,results/model_comparison.csv,"model boosting, searched"
+simulator_duels,851,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_brier,0.1031928240305522,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_brier_order_before_stop,0.5264394829612221,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_brier_half,0.25,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_brier_minus_order,-0.4232466589306698,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_ci_low,-0.4634263840674783,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_ci_high,-0.3851512634594134,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_real_passes_per_duel,0.2690951821386604,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+simulator_simulated_passes_per_duel,0.2697156286721504,,results/simulator_validation.csv,"all all-green duels, calibrated, duel start, independent"
+pass_shift,-0.707,log odds,data/processed/duels.parquet,column pass_shift (one value)
+gain_from_reacting_to_the_gap,0.0038699872995448,chance,results/position_gains.csv,"calibrated, best fixed lap, all solved duels, mean"
+q_learning_runs,30,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_within_margin,1.0,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_gap_mean,0.0009676445370067,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_gap_max,0.0047710305480809,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_same_lap,0.7333333333333333,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_matching,0.9400276525102474,,results/q_learning_agreement.csv,"tier all, side all"
+q_learning_matching_no_ties,0.9953598644397156,,results/q_learning_agreement.csv,"tier all, side all"
+figure_1_real_lap,14,,results/position_decisions.parquet,"the duel picked by the rule of section 1: 2025 Yas Marina Circuit, BEA"
+figure_1_time_optimal_lap,20,,results/position_decisions.parquet,"the duel picked by the rule of section 1: 2025 Yas Marina Circuit, BEA"
+figure_1_position_optimal_lap,17,,results/position_decisions.parquet,"the duel picked by the rule of section 1: 2025 Yas Marina Circuit, BEA"
+figure_1_eligible_duels,289,,results/position_decisions.parquet,"the duel picked by the rule of section 1: 2025 Yas Marina Circuit, BEA"
+figure_1_chance_spread,0.5071206071499293,,results/position_decisions.parquet,"the duel picked by the rule of section 1: 2025 Yas Marina Circuit, BEA"
+"H1_time_cost, coefficient",0.4604453945571529,s,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_time_cost, ci_low",0.1954775027138505,s,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_time_cost, ci_high",0.7378696801423499,s,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_time_cost, p_value",0.002,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_time_cost, p_holm",0.004,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance, coefficient",0.3906122067805781,laps,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance, ci_low",0.0474023456436006,laps,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance, ci_high",0.7149104876662482,laps,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance, p_value",0.028,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance, p_holm",0.028,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H2_time_cost, coefficient",0.1002559835495292,s,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_time_cost, ci_low",-0.6069943082893038,s,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_time_cost, ci_high",0.8318987548859128,s,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_time_cost, p_value",0.822,,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_time_cost, p_holm",1.0,,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_distance, coefficient",0.122194324870519,laps,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_distance, ci_low",-0.8578066756827554,laps,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_distance, ci_high",1.037562016019297,laps,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_distance, p_value",0.811,,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H2_distance, p_holm",1.0,,results/h1_h2_tests.csv,"model h2_any_tier, term hard minus easy"
+"H1_time_cost, p_permutation",0.000999500249875,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_time_cost_placebo, coefficient",-0.0924001101230853,s,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_time_cost_placebo, ci_low",-0.4498815665871791,s,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_time_cost_placebo, ci_high",0.3172670875675203,s,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_time_cost_placebo, p_value",0.653,,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_distance, p_permutation",0.0069965017491254,,results/h1_h2_tests.csv,"model h1_any, term any_rival"
+"H1_distance_placebo, coefficient",0.1452768078519296,laps,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_distance_placebo, ci_low",-0.2792975349373993,laps,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_distance_placebo, ci_high",0.6219823106032235,laps,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H1_distance_placebo, p_value",0.539,,results/h1_h2_tests.csv,"model h1_any_placebo, term any_placebo"
+"H3_mean_d, headline, coefficient",0.4078947368421052,laps,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_mean_d, headline, ci_low",-0.0674467549890994,laps,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_mean_d, headline, ci_high",0.8646408839779005,laps,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_mean_d, headline, p_value",0.084,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_share_closer_position, headline, coefficient",0.5457063711911357,share,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_share_closer_position, headline, ci_low",0.4866967366302473,share,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_share_closer_position, headline, ci_high",0.6017441860465116,share,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_share_closer_position, headline, p_value",0.149,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_slope, headline, coefficient",0.449893665513867,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_slope, headline, ci_low",0.3779649193453699,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_slope, headline, ci_high",0.5208970416451842,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_chance_real_minus_time_optimal, headline, coefficient",0.0495312899352165,chance,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_chance_real_minus_time_optimal, headline, ci_low",0.0251430208572916,chance,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_chance_real_minus_time_optimal, headline, ci_high",0.0732567541359915,chance,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_chance_real_minus_time_optimal, headline, p_value",0.0004997501249375,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_mean_d, headline, p_shuffle",0.0004997501249375,,results/h3_tests.csv,"calibrated, headline, no split"
+"H3_mean_d_uncalibrated, headline, coefficient",0.6585365853658537,laps,results/h3_tests.csv,"uncalibrated, headline, no split"
+"H3_mean_d_uncalibrated, headline, ci_low",0.195354784260916,laps,results/h3_tests.csv,"uncalibrated, headline, no split"
+"H3_mean_d_uncalibrated, headline, ci_high",1.1371558597863696,laps,results/h3_tests.csv,"uncalibrated, headline, no split"
+"H3_mean_d_uncalibrated, headline, p_value",0.002,,results/h3_tests.csv,"uncalibrated, headline, no split"
+"H3_mean_d, without either edge, coefficient",0.2050473186119873,laps,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_mean_d, without either edge, ci_low",-0.2017605058282076,laps,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_mean_d, without either edge, ci_high",0.6227879398914966,laps,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_mean_d, without either edge, p_value",0.344,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_share_closer_position, without either edge, coefficient",0.5366666666666666,share,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_share_closer_position, without either edge, ci_low",0.4760046350463504,share,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_share_closer_position, without either edge, ci_high",0.5952468487394957,share,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_share_closer_position, without either edge, p_value",0.251,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_slope, without either edge, coefficient",0.4060686368365205,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_slope, without either edge, ci_low",0.326926778089347,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_slope, without either edge, ci_high",0.4971408296922195,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_chance_real_minus_time_optimal, without either edge, coefficient",0.0472797117303537,chance,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_chance_real_minus_time_optimal, without either edge, ci_low",0.0203226107655138,chance,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_chance_real_minus_time_optimal, without either edge, ci_high",0.0744357194041795,chance,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_chance_real_minus_time_optimal, without either edge, p_value",0.0004997501249375,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_mean_d, without either edge, p_shuffle",0.0004997501249375,,results/h3_tests.csv,"calibrated, without either edge, no split"
+"H3_mean_d_uncalibrated, without either edge, coefficient",0.5228070175438596,laps,results/h3_tests.csv,"uncalibrated, without either edge, no split"
+"H3_mean_d_uncalibrated, without either edge, ci_low",0.1124664141302911,laps,results/h3_tests.csv,"uncalibrated, without either edge, no split"
+"H3_mean_d_uncalibrated, without either edge, ci_high",0.9322916082150272,laps,results/h3_tests.csv,"uncalibrated, without either edge, no split"
+"H3_mean_d_uncalibrated, without either edge, p_value",0.007,,results/h3_tests.csv,"uncalibrated, without either edge, no split"
+"H3_rank_difference, headline, coefficient",0.0527923669128655,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, headline, ci_low",0.0179820691449685,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, headline, ci_high",0.0854096402448873,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, headline, p_value",0.0004997501249375,,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, without either edge, coefficient",0.0403811002392664,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, without either edge, ci_low",0.0041596254932762,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, without either edge, ci_high",0.075529632778665,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
+"H3_rank_difference, without either edge, p_value",0.028,,results/robustness.csv,check 6 near-ties: rank of the real lap
+"robustness_H1_time_cost, holds",7,checks,results/robustness.csv,"role check, H1, time_cost, by verdict"
+"robustness_H1_distance, holds",4,checks,results/robustness.csv,"role check, H1, distance, by verdict"
+"robustness_H1_distance, weaker",3,checks,results/robustness.csv,"role check, H1, distance, by verdict"
+"robustness_H2_time_cost, still not supported",6,checks,results/robustness.csv,"role check, H2, time_cost, by verdict"
+"robustness_H2_time_cost, would be supported",1,checks,results/robustness.csv,"role check, H2, time_cost, by verdict"
+"robustness_H2_distance, still not supported",7,checks,results/robustness.csv,"role check, H2, distance, by verdict"
+"H2_time_cost_all_green_stops, coefficient",0.9568286700360792,s,results/robustness.csv,"check 2 all-green stops only, H2, time_cost"
+"H2_time_cost_all_green_stops, ci_low",0.0658412608325822,s,results/robustness.csv,"check 2 all-green stops only, H2, time_cost"
+"H2_time_cost_all_green_stops, ci_high",1.649827260128568,s,results/robustness.csv,"check 2 all-green stops only, H2, time_cost"
+"H2_time_cost_all_green_stops, p_value",0.037,,results/robustness.csv,"check 2 all-green stops only, H2, time_cost"
+benchmark_laps_late_all_green_free_air,0.0696864111498257,laps,results/robustness.csv,"check 5 benchmark, all-green free-air stops, all"

@@ -1,0 +1,14 @@
+Sample,Count,Races,Left out at this step
+"Grand Prix races, 2023 to 2026",91,91,
+Dry races,80,80,11 races with intermediate or wet tyres
+Laps,"101,930",91,58 empty rows
+Laps used by the tyre model,"42,114",80,"59,816 not clean, in traffic or in a wet race"
+Pit stops,"3,418",91,
+Strategy stops,"1,873",80,492 in lap not green; 449 wet race; 290 red flag; 265 no tyre change; 30 slow stop; 17 lap 1; 1 retirement; 1 restart after red flag
+Analysed stops (time-optimal lap found),"1,691",80,67 no curve for the compound before the stop; 57 stint shorter than 5 laps; 56 no curve for the compound after the stop; 2 actual stint beyond the extrapolation limit
+of which with a rival within 3 s,"1,121",80,570 free-air stops (the comparison group)
+Duels built,"1,083",80,26 rival: no curve for the compound; 4 our car: no baseline for the driver (no usable lap); 4 rival: uncertain compound inside the duel; 3 rival: no baseline for the driver (no usable lap); 1 our car: uncertain compound inside the duel
+Duels solved,"1,078",80,5 the duel ends on or before the real in-lap
+Duels where the pit lap matters,623,72,455 chance spread below 0.05
+H3 headline sample,380,59,"243 not all green, both optimal laps the same, or a shortened search"
+H3 sample without either edge,317,54,63 with a lap at the edge of the search window
