@@ -18,7 +18,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-TODO: confirm the Python version and the installation steps on Nuvolos.
+Tested on Nuvolos, the course workspace (Python 3.12), on 7 December 2026, from a fresh clone following this README: the installation works as written, the download took about 35 minutes and the notebooks about 25 minutes, and no other resources are needed. Stage 2 reproduces exactly. From stage 3 on, the two set-ups (Linux with Python 3.12, and macOS with Python 3.13 for the committed results) round floating-point results slightly differently; where a tyre curve is almost flat this can move a time-optimal lap, so some numbers differ in the second or third decimal (for example, the H1 effect on the distance from the time-optimal lap is 0.398 laps on Nuvolos against 0.391 here, and the H3 headline sample has 379 duels against 380). The H1 time-cost results, every conclusion and every robustness verdict are the same.
 
 ## What to run, in order
 
@@ -26,7 +26,7 @@ Run every stage from the repository root with the virtual environment active. St
 
 | Stage | Run, in this order | Time | What it does |
 |-------|--------------------|------|--------------|
-| 1 | `python code/01_get_data.py` | about 45 minutes the first time, a few seconds after that | downloads the raw data from OpenF1 |
+| 1 | `python code/01_get_data.py` | 35 to 45 minutes the first time, a few seconds after that | downloads the raw data from OpenF1 |
 | 2 | `02a_clean_laps`, `02b_race_situation`, `02c_positions` | under 1 minute | cleans the laps and pit stops; adds track status, positions, gaps, overtakes and close rivals |
 | 3 | `03a_tyre_model`, `03b_pit_decisions` | 15 to 19 minutes | fits the tyre curves and finds the time-optimal lap of every stop |
 | 4 | `04a_overtaking`, `04b_overtaking_difficulty` | 6 to 7 minutes | fits the chance of a pass and groups the circuits into difficulty tiers |
