@@ -1,12 +1,17 @@
-\begin{tabular}{lrrrrrrr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.1cm}rrrrrrrr@{}}
 \toprule
-Duels & n & Races & Ended ahead & Simulator & Order before the stop & Always one half & Simulator minus order \\
+ &  &  &  & \multicolumn{3}{c}{Brier score} & \multicolumn{2}{c}{Simulator minus order} \tabularnewline
+\cmidrule(lr){5-7} \cmidrule(l){8-9}
+ &  &  &  &  & Order &  &  &  \tabularnewline
+ &  &  & Ended &  & before & One &  &  \tabularnewline
+Duels & n & Races & ahead & Simulator & the stop & half & Diff. & 95\% interval \tabularnewline
 \midrule
-All all-green duels & 851 & 71 & 0.34 & 0.103 & 0.526 & 0.250 & $-$0.423 [$-$0.463, $-$0.385] \\
-Same pit sequence & 524 & 66 & 0.52 & 0.144 & 0.458 & 0.250 & $-$0.314 [$-$0.359, $-$0.270] \\
-Hard tier & 221 & 23 & 0.34 & 0.112 & 0.548 & 0.250 & $-$0.435 [$-$0.504, $-$0.352] \\
-Medium tier & 301 & 24 & 0.37 & 0.110 & 0.515 & 0.250 & $-$0.405 [$-$0.478, $-$0.330] \\
-Easy tier & 329 & 24 & 0.32 & 0.091 & 0.523 & 0.250 & $-$0.432 [$-$0.491, $-$0.366] \\
-All all-green duels, uncalibrated pass chance & 851 & 71 & 0.34 & 0.102 & 0.526 & 0.250 & $-$0.424 [$-$0.463, $-$0.384] \\
+\raggedright All & 851 & 71 & 0.34 & 0.103 & 0.526 & 0.250 & $-$0.423 & [$-$0.463, $-$0.385] \tabularnewline
+\raggedright Same pit sequence & 524 & 66 & 0.52 & 0.144 & 0.458 & 0.250 & $-$0.314 & [$-$0.359, $-$0.270] \tabularnewline
+\raggedright Hard tier & 221 & 23 & 0.34 & 0.112 & 0.548 & 0.250 & $-$0.435 & [$-$0.504, $-$0.352] \tabularnewline
+\raggedright Medium tier & 301 & 24 & 0.37 & 0.110 & 0.515 & 0.250 & $-$0.405 & [$-$0.478, $-$0.330] \tabularnewline
+\raggedright Easy tier & 329 & 24 & 0.32 & 0.091 & 0.523 & 0.250 & $-$0.432 & [$-$0.491, $-$0.366] \tabularnewline
+\raggedright Uncalibrated pass chance & 851 & 71 & 0.34 & 0.102 & 0.526 & 0.250 & $-$0.424 & [$-$0.463, $-$0.384] \tabularnewline
 \bottomrule
 \end{tabular}

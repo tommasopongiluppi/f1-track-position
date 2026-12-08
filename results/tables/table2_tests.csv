@@ -1,7 +1,7 @@
-Hypothesis,Test,Estimate,95% interval,p,Holm p,n,Races
-H1,rival within 3 s: time cost (s),0.46,"[0.20, 0.74]",0.002,0.004,"1,691 stops",80
-H1,rival within 3 s: distance (laps),0.39,"[0.05, 0.71]",0.028,0.028,"1,691 stops",80
-H2,"rival, hard minus easy tier: time cost (s)",0.10,"[-0.61, 0.83]",0.822,1.000,"1,691 stops",80
-H2,"rival, hard minus easy tier: distance (laps)",0.12,"[-0.86, 1.04]",0.811,1.000,"1,691 stops",80
-H3,"mean of D (laps), headline sample",0.41,"[-0.07, 0.86]",0.084,,380 duels,59
-H3,"mean of D (laps), without either edge",0.21,"[-0.20, 0.62]",0.344,,317 duels,54
+Hypothesis,Test,Estimate,95% interval,p,Holm p,Stops or duels,Races
+H1,Any rival: time cost (s),0.46,"[0.20, 0.74]",0.002,0.004,"1,691",80
+H1,Any rival: distance (laps),0.39,"[0.05, 0.71]",0.028,0.028,"1,691",80
+H2,Hard minus easy: time cost (s),0.10,"[-0.61, 0.83]",0.822,1.000,"1,691",80
+H2,Hard minus easy: distance (laps),0.12,"[-0.86, 1.04]",0.811,1.000,"1,691",80
+H3,"Mean D, headline sample (laps)",0.41,"[-0.07, 0.86]",0.084,,380,59
+H3,"Mean D, without either edge (laps)",0.21,"[-0.20, 0.62]",0.344,,317,54

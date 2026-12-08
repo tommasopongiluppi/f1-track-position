@@ -1,7 +1,7 @@
-Duels,n,Races,Ended ahead,Simulator,Order before the stop,Always one half,Simulator minus order
-All all-green duels,851,71,0.34,0.103,0.526,0.250,"-0.423 [-0.463, -0.385]"
-Same pit sequence,524,66,0.52,0.144,0.458,0.250,"-0.314 [-0.359, -0.270]"
-Hard tier,221,23,0.34,0.112,0.548,0.250,"-0.435 [-0.504, -0.352]"
-Medium tier,301,24,0.37,0.110,0.515,0.250,"-0.405 [-0.478, -0.330]"
-Easy tier,329,24,0.32,0.091,0.523,0.250,"-0.432 [-0.491, -0.366]"
-"All all-green duels, uncalibrated pass chance",851,71,0.34,0.102,0.526,0.250,"-0.424 [-0.463, -0.384]"
+Duels,n,Races,Ended ahead,Simulator,Order before the stop,One half,Simulator minus order,95% interval
+All,851,71,0.34,0.103,0.526,0.250,-0.423,"[-0.463, -0.385]"
+Same pit sequence,524,66,0.52,0.144,0.458,0.250,-0.314,"[-0.359, -0.270]"
+Hard tier,221,23,0.34,0.112,0.548,0.250,-0.435,"[-0.504, -0.352]"
+Medium tier,301,24,0.37,0.110,0.515,0.250,-0.405,"[-0.478, -0.330]"
+Easy tier,329,24,0.32,0.091,0.523,0.250,-0.432,"[-0.491, -0.366]"
+Uncalibrated pass chance,851,71,0.34,0.102,0.526,0.250,-0.424,"[-0.463, -0.384]"
