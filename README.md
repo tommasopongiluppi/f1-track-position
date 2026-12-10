@@ -42,7 +42,7 @@ The download can be stopped and started again at any time: tables that are alrea
 
 - `data/raw/` and `data/processed/`: the downloaded and the cleaned data (not in the repository).
 - `results/`: the saved results of every stage; `results/README.md` lists every file by notebook. `results/key_numbers.csv` holds every number quoted in the paper with the file it comes from, and `results/tables/` the three tables of the paper (`.tex` and `.csv`).
-- `figures/`: the working figures of the notebooks, and the seven figures of the paper as `fig1_tradeoff` to `fig7_robustness` (`.pdf` and `.png`), with their captions in `figures/captions.md`.
+- `figures/`: the working figures of the notebooks, the six figures of the paper as `fig1_tradeoff` to `fig6_robustness` and one extra figure the paper does not show, `h1_h2_effects` (each as `.pdf` and `.png`), with their captions in `figures/captions.md`.
 
 The chances saved by `05b` can differ in the last digits (about 1e-15) between runs because of floating-point order; no lap, flag or reported number changes.
 

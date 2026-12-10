@@ -146,9 +146,9 @@ figure_1_chance_spread,0.5071206071499293,,results/position_decisions.parquet,"t
 "H3_rank_difference, without either edge, ci_low",0.0041596254932762,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
 "H3_rank_difference, without either edge, ci_high",0.075529632778665,share of candidate laps,results/robustness.csv,check 6 near-ties: rank of the real lap
 "H3_rank_difference, without either edge, p_value",0.028,,results/robustness.csv,check 6 near-ties: rank of the real lap
-"robustness_H1_time_cost, holds",7,checks,results/robustness.csv,"role check, H1, time_cost, by verdict"
-"robustness_H1_distance, holds",4,checks,results/robustness.csv,"role check, H1, distance, by verdict"
-"robustness_H1_distance, weaker",3,checks,results/robustness.csv,"role check, H1, distance, by verdict"
+"robustness_H1_time_cost, holds",8,checks,results/robustness.csv,"role check or done in 06a (the 8 checks of the figure), H1, time_cost, by verdict"
+"robustness_H1_distance, holds",5,checks,results/robustness.csv,"role check or done in 06a (the 8 checks of the figure), H1, distance, by verdict"
+"robustness_H1_distance, weaker",3,checks,results/robustness.csv,"role check or done in 06a (the 8 checks of the figure), H1, distance, by verdict"
 "robustness_H2_time_cost, still not supported",6,checks,results/robustness.csv,"role check, H2, time_cost, by verdict"
 "robustness_H2_time_cost, would be supported",1,checks,results/robustness.csv,"role check, H2, time_cost, by verdict"
 "robustness_H2_distance, still not supported",7,checks,results/robustness.csv,"role check, H2, distance, by verdict"

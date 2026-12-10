@@ -18,14 +18,18 @@ The chance of a pass in one lap, by overtaking difficulty tier. (a) Fit of the l
 
 Tabular Q-learning recovers the dynamic programming optimum. Each thin grey line is one of 30 duels: the optimal chance of ending ahead of the rival minus the chance of the greedy policy of the Q-table, worked out exactly on the gap grid, after a growing number of simulated duels (up to 500,000). The bold lines are the median and the largest of these differences across the 30 duels; after 500,000 simulated duels the largest is 0.0048. The dashed line is the margin of 0.01; values below 0.0001 are drawn at 0.0001.
 
-## Figure 5: `fig5_h1_h2`
-
-H1 and H2: the effect of a rival within 3 s on (a) the time cost of the stop and (b) the distance of the real pit lap from the time-optimal lap, against free-air stops of the same race. Points are regression coefficients with race fixed effects and controls (1,691 stops, 80 races), lines their 95% intervals from 2,000 resamples of whole races. From the top: any rival (the H1 headline test), by the side of the rival, in each overtaking difficulty tier (H2 predicts a larger effect in the hard tier), and a placebo rival 5 to 8 s away.
-
-## Figure 6: `fig6_h3`
+## Figure 5: `fig5_h3`
 
 H3: does the real pit lap follow the position-optimal or the time-optimal lap? Each point is one duel of the headline sample (380 duels, 59 races), with a little noise added so that duels with the same whole-lap values stay apart. If teams minimised race time the points would lie on the dashed line; if they maximised the chance of ending ahead of the rival, on the dash-dotted line. The fitted line has a slope of 0.45 (95% interval [0.38, 0.52]). The pre-specified test, the mean of D = |real - time-optimal| - |real - position-optimal|, gives 0.41 laps [-0.07, 0.86] in the headline sample and 0.21 laps [-0.20, 0.62] without the duels where either lap is at the edge of the search window (open points), so H3 is not supported by its test.
 
-## Figure 7: `fig7_robustness`
+## Figure 6: `fig6_robustness`
 
-Robustness: each headline estimate (black, dashed line) next to the same estimate with one thing changed (grey); lines are 95% race-level bootstrap intervals and the solid line is zero. (a, b) H1, the effect of a close rival on the time cost and on the distance from the time-optimal lap: the time cost holds in all 7 checks run here, the distance in 4 and is weaker (positive, interval includes zero) in 3. (c, d) H2, the rival effect in the hard tier minus the easy tier. (e) H3, the mean of D in the headline sample (filled) and without the duels at either edge of the search window (open); H3 counts as supported only if both intervals lie above zero.
+Robustness: each headline estimate (black, dashed line) next to the same estimate with one thing changed (grey); lines are 95% race-level bootstrap intervals and the solid line is zero. (a, b) H1, the effect of a close rival on the time cost and on the distance from the time-optimal lap: the time cost holds in all 8 checks, the distance in 5 and is weaker (positive, interval includes zero) in 3. (c) H3, the mean of D in the headline sample (filled) and without the duels at either edge of the search window (open); H3 counts as supported only if both intervals lie above zero.
+
+# Extra figure
+
+Kept in `figures/`, not shown in the paper.
+
+## `h1_h2_effects`
+
+H1 and H2: the effect of a rival within 3 s on (a) the time cost of the stop and (b) the distance of the real pit lap from the time-optimal lap, against free-air stops of the same race. Points are regression coefficients with race fixed effects and controls (1,691 stops, 80 races), lines their 95% intervals from 2,000 resamples of whole races. From the top: any rival (the H1 headline test), by the side of the rival, in each overtaking difficulty tier (H2 predicts a larger effect in the hard tier), and a placebo rival 5 to 8 s away.

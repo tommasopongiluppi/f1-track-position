@@ -109,4 +109,5 @@ The chances can differ in the last digits (about 1e-15) between runs because of 
 
 - `tables/table1_data`, `tables/table2_tests`, `tables/table3_validation` (each as `.tex` and `.csv`): the tables of the paper.
 - `key_numbers.csv`: every number quoted in the paper, with the file it comes from and how the row is selected there.
-- Figures of the paper, each as `.pdf` and `.png`: `fig1_tradeoff`, `fig2_tyre_model`, `fig3_overtaking`, `fig4_q_learning`, `fig5_h1_h2`, `fig6_h3`, `fig7_robustness`; their captions are in `figures/captions.md`.
+- Figures of the paper, each as `.pdf` and `.png`: `fig1_tradeoff`, `fig2_tyre_model`, `fig3_overtaking`, `fig4_q_learning`, `fig5_h3`, `fig6_robustness`; their captions are in `figures/captions.md`.
+- Extra figure, not shown in the paper, as `.pdf` and `.png`: `h1_h2_effects` (the H1 and H2 effects); its caption is in the "Extra figure" section of `figures/captions.md`.
